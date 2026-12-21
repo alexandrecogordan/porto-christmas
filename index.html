@@ -2,7 +2,15 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Porto">
+<meta name="theme-color" content="#E8EFEC">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
 <title>Porto at Christmas</title>
 <meta name="claude:search" content="A family trip planner for Porto, 22 to 26 December: a day-by-day plan with options, an illustrated map of sights, churches, food and day trips with photos, prices, booking needs and rain-proof filters, yes/maybe/no voting, a bookings checklist and tips.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -233,6 +241,153 @@ textarea.copy{width:100%;height:180px;margin-top:10px;border:1px solid var(--lin
 .tipgrid ul{margin:0;padding:8px 20px 18px 38px;font-size:14.5px;color:#3d433f}
 .tipgrid li{margin:6px 0}
 
+/* interactions */
+html{-webkit-tap-highlight-color:transparent}
+html.noscroll,html.noscroll body{overflow:hidden}
+.detail{display:none}
+.prow{display:grid;grid-template-columns:64px 1fr 18px;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:0;border-radius:18px;box-shadow:var(--sh);padding:9px 12px 9px 9px;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.prow:active{transform:scale(.985)}
+.prow.hl{box-shadow:0 0 0 2px var(--ink),var(--sh)}
+.prow .pth{width:64px;height:64px;border-radius:13px;overflow:hidden;display:block}
+.prow .pth .ph{height:100%}
+.prow b{display:block;font-weight:500;font-size:15.5px;line-height:1.25}
+.prow .pm{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+.prow .pt2{display:block;font-size:12.5px;color:var(--faint);margin-top:3px}
+.prow .pf{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+.prow .px{font-size:11.5px;background:var(--soft-card);color:var(--soft);border-radius:6px;padding:1px 7px}
+.prow .px.warn{background:#FBE3DD;color:#A33E2A}
+.prow.travel{grid-template-columns:44px 1fr 18px;box-shadow:none;background:rgba(255,255,255,.6)}
+.prow.travel .pth{width:44px;height:44px;border-radius:10px}
+.prow.travel b{font-size:14.5px}
+.chev{width:18px;height:18px;color:var(--faint)}
+.nextup{display:grid;grid-template-columns:1fr 18px;align-items:center;width:100%;text-align:left;border:0;border-radius:16px;background:var(--accent-soft);padding:12px 16px;margin-bottom:12px;cursor:pointer}
+.nextup small{display:block;font-size:12px;color:#8A5A07}
+.nextup b{font-weight:500;font-size:16px}
+.dt{position:relative}
+.dt .today{position:absolute;top:-8px;left:12px;font-style:normal;font-size:11px;font-weight:600;background:var(--accent);color:#fff;border-radius:6px;padding:1px 7px}
+.peek{position:absolute;left:12px;right:64px;bottom:12px;z-index:7;display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;background:#fff;border:0;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.14);padding:8px 12px 8px 8px;text-align:left;cursor:pointer;max-width:460px}
+.peek[hidden]{display:none}
+.peek .pth{width:54px;height:54px;border-radius:12px;overflow:hidden;display:block}
+.peek .pth .ph{height:100%}
+.peek b{display:block;font-weight:500;font-size:15px;line-height:1.2}
+.peek .pm{display:block;font-size:12.5px;color:var(--soft);margin:2px 0 4px}
+.peek .more{font-size:13px;font-weight:500;background:var(--ink);color:#fff;border-radius:10px;padding:7px 11px}
+.mapwrap.explore .maplegend{bottom:auto;top:14px}
+.chips .cn{min-width:0;background:#fff!important;color:var(--ink)!important;justify-content:center}
+.chips .cn b{font-size:14px!important;font-weight:500}
+.rc.hl{outline:2px solid var(--ink)}
+.qv{display:inline-flex;align-items:center;gap:7px;border:0;background:var(--ink);color:#fff;border-radius:10px;padding:8px 13px;font-size:13.5px;cursor:pointer;flex:none}
+.qv svg{width:17px;height:17px}
+.deckcta{display:grid;grid-template-columns:40px 1fr 18px;gap:12px;align-items:center;width:100%;max-width:560px;text-align:left;border:0;border-radius:18px;background:var(--ink);color:#fff;padding:14px 16px;margin:0 0 18px;cursor:pointer}
+.deckcta>svg:first-child{width:40px;height:40px;padding:9px;border-radius:50%;background:rgba(255,255,255,.12)}
+.deckcta b{display:block;font-weight:500;font-size:16px}
+.deckcta small{color:#c9cdca;font-size:13px}
+.deckcta .chev{color:#c9cdca}
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:90}
+.sheet[hidden]{display:none}
+.sheet-bg{position:absolute;inset:0;background:rgba(20,25,22,.38);opacity:0;transition:opacity .25s}
+.sheet.on .sheet-bg{opacity:1}
+.sheet-card{position:absolute;left:0;right:0;bottom:0;max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--card);border-radius:24px 24px 0 0;transform:translateY(100%);transition:transform .26s cubic-bezier(.2,.8,.2,1);padding-bottom:calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 40px rgba(0,0,0,.18)}
+.sheet.on .sheet-card{transform:translateY(0)}
+.grab{position:sticky;top:0;z-index:3;height:0}
+.grab::before{content:"";position:absolute;left:50%;top:8px;width:42px;height:5px;margin-left:-21px;border-radius:3px;background:rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.sheet-card .x{position:sticky;top:12px;float:right;margin:12px 12px -48px 0;z-index:4;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.sh-photo .ph{height:min(42vh,300px)}
+.sh-body{padding:16px 20px 8px}
+.sh-body h2{font-size:25px;margin:4px 0 6px}
+.sh-sub{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--soft)}
+.walk{display:inline-flex;align-items:center;gap:4px}
+.walk svg{width:16px;height:16px}
+.qas{display:flex;gap:8px;overflow-x:auto;margin:14px -20px 4px;padding:2px 20px 6px;scrollbar-width:none}
+.qas::-webkit-scrollbar{display:none}
+.qa{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:9px 13px;font-size:13.5px;text-decoration:none;background:#fff;white-space:nowrap}
+.qa svg{width:16px;height:16px}
+.qa.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.sh-body p.d{margin:10px 0 0;font-size:15.5px;color:#3d433f}
+.sh-h{margin:18px 0 6px;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--faint)}
+.sh-l{margin:0;padding-left:18px;font-size:15px}
+.sh-l li{margin:4px 0}
+.sh-days{display:flex;gap:6px;flex-wrap:wrap}
+.sh-days .chip{text-decoration:none}
+.sh-vote{margin-top:20px;background:var(--soft-card);border-radius:20px;padding:16px}
+.sh-vote .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.sh-vote h3{font-size:18px}
+.sh-vote .s{margin:2px 0 0;font-size:12.5px;color:var(--faint)}
+.sh-vote .gauge{max-width:200px}
+.sh-vote .who4 .av{border:0}
+.crowd{margin-top:16px;background:var(--soft-card);border-radius:16px;padding:12px 14px}
+.crowd .ch{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.crowd h4{margin:0;font-size:13.5px;font-weight:500}
+.crowd .ch span{font-size:12.5px;color:var(--soft)}
+.bars{display:flex;align-items:flex-end;gap:4px;height:54px;margin-top:10px}
+.bars i{flex:1;border-radius:4px 4px 2px 2px;background:#D9DFDB}
+.bars i.l1{background:#F6D08A}.bars i.l2{background:#F0A21B}.bars i.l3{background:#C9572C}
+.bars i.cl{background:#E6EAE7}
+.bars i.now{outline:2px solid var(--ink);outline-offset:1px}
+.hrs{display:flex;justify-content:space-between;font-size:10.5px;color:var(--faint);margin-top:4px}
+.cnote{margin:6px 0 0;font-size:11px;color:var(--faint)}
+/* deck */
+.deck{position:fixed;inset:0;z-index:95;background:var(--bg);display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom))}
+.deck[hidden]{display:none}
+.deck-top{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.deck-top #deckcount{font-size:14px;color:var(--soft)}
+.deck-stage{flex:1;position:relative;margin:12px auto;width:100%;max-width:420px}
+.dk{position:absolute;inset:0;background:var(--card);border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.12);overflow:hidden;display:flex;flex-direction:column;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .22s,opacity .22s}
+.dk.dtop{z-index:2}
+.dk.dback{z-index:1;transform:scale(.95) translateY(12px);opacity:.7}
+.dk .ph{flex:1;min-height:0}
+.dk .ph img{pointer-events:none}
+.dtx{padding:14px 18px 16px}
+.dtx h3{font-size:22px;margin:4px 0 4px}
+.dtx .m{margin:0;font-size:13.5px;color:var(--soft)}
+.dtx .d{margin:8px 0 0;font-size:14.5px;color:#3d433f;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dfoot{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.stamp{position:absolute;top:22px;font-size:26px;font-weight:600;letter-spacing:.06em;padding:4px 12px;border-radius:10px;border:3px solid;opacity:0;pointer-events:none}
+.stamp.sy{left:20px;color:#2E8B6A;transform:rotate(-12deg);opacity:var(--y,0)}
+.stamp.sn{right:20px;color:#C9572C;transform:rotate(12deg);opacity:var(--n,0)}
+.stamp.sm{left:50%;margin-left:-58px;color:#B87708;opacity:var(--m,0)}
+.dk.fly-y{transform:translateX(130%) rotate(18deg)!important;opacity:0}
+.dk.fly-n{transform:translateX(-130%) rotate(-18deg)!important;opacity:0}
+.dk.fly-m{transform:translateY(-130%)!important;opacity:0}
+.dk.done{position:relative;inset:auto;margin-top:20vh;padding:30px 24px;text-align:center;align-items:center;gap:8px}
+.dk.done p{color:var(--soft)}
+.deck-btns{display:flex;justify-content:center;gap:22px}
+.deck-btns button{width:62px;height:62px;border-radius:50%;border:0;background:#fff;box-shadow:var(--sh);font-size:24px;cursor:pointer}
+.deck-btns [data-dv=y]{background:var(--ink);color:#fff}
+.deck-btns [data-dv=m]{width:50px;height:50px;margin-top:6px;font-size:20px;color:#B87708}
+.deck-btns [data-dv=n]{color:#C9572C}
+.deck-hint{text-align:center;font-size:12.5px;color:var(--faint);margin:10px 0 0}
+@media (min-width:900px){
+  .sheet-card{left:auto;top:0;width:460px;max-height:none;border-radius:24px 0 0 24px;transform:translateX(100%);padding-bottom:24px}
+  .sheet.on .sheet-card{transform:translateX(0)}
+  .grab{display:none}
+}
+@media (max-width:760px){
+  .search input{font-size:16px}
+  .chip{min-height:36px}
+  .peek{right:12px;bottom:12px}
+  .mapwrap.explore .zoom{bottom:84px}
+  .slot{margin-bottom:10px}
+}
+/* family ideas */
+.ideas{margin-bottom:18px;max-width:760px}
+.ideas .phead{flex-wrap:wrap}
+.ideaform{padding:4px 20px 14px;display:grid;gap:8px}
+.ideaform[hidden]{display:none}
+.ideaform input,.ideaform textarea{font-family:inherit;width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;background:#fff;resize:vertical}
+.ifoot{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ilist{list-style:none;margin:0;padding:4px 20px 18px}
+.ilist>li{padding:14px 0;border-bottom:1px solid var(--line)}
+.ilist>li:last-child{border:0}
+.ilist .ih{display:flex;align-items:center;gap:10px}
+.ilist .ih .av{width:34px;height:34px;font-size:12px;border:0}
+.ilist .it{flex:1}
+.ilist .it b{display:block;font-weight:500;font-size:16px}
+.ilist .it small{color:var(--faint);font-size:12.5px}
+.ilist p{margin:8px 0 0;font-size:14.5px;color:#3d433f}
+.ix{border:0;background:none;color:var(--faint);font-size:12.5px;cursor:pointer;text-decoration:underline}
+@media (hover:none){.chips{display:none!important}}
 /* family voting */
 .av{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-size:9.5px;font-weight:600;font-style:normal;border:2px solid #fff;background:#EEF1EF;color:#A5ACA8;flex:none}
 .fam{display:inline-flex;align-items:center}
@@ -344,10 +499,17 @@ textarea.copy{width:100%;height:180px;margin-top:10px;border:1px solid var(--lin
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-euro" viewBox="0 0 24 24"><path d="M17 6.5A7 7 0 1 0 17 17.5M4 10h9M4 14h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-umb" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0zM12 12v7a2 2 0 0 1-4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2" fill="currentColor"/><path d="M10 21l2-6 3 3v3M8 11l3-3h3l2 4 3 1M11 8l-1 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="currentColor"/></symbol>
+    <symbol id="i-cards" viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7v11a3 3 0 0 0 3 3h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="spark" viewBox="0 0 20 20"><path d="M10 0C11 7 13 9 20 10 13 11 11 13 10 20 9 13 7 11 0 10 7 9 9 7 10 0z"/></symbol>
   </defs>
 </svg>
 
+<div class="sheet" id="sheet" hidden><div class="sheet-bg" data-close="1"></div><div class="sheet-card" role="dialog" aria-modal="true" aria-label="Place details"><div class="grab" aria-hidden="true"></div><button type="button" class="x" data-close="1" aria-label="Close">×</button><div id="sheetbody"></div></div></div>
+<div class="deck" id="deck" hidden role="dialog" aria-modal="true" aria-label="Quick vote"><div class="deck-top"><button type="button" class="chip" data-deckclose="1">Done</button><span id="deckcount"></span><span id="deckwho"></span></div><div class="deck-stage" id="deckstage"></div><div class="deck-btns"><button type="button" data-dv="n" aria-label="No">✕</button><button type="button" data-dv="m" aria-label="Maybe">?</button><button type="button" data-dv="y" aria-label="Yes">✓</button></div><p class="deck-hint">Swipe right for yes, left for no, up for maybe</p></div>
 <div class="pickme" id="pickme" hidden><div class="pk panel" role="dialog" aria-modal="true" aria-label="Who is voting?"></div></div>
 <div class="app">
   <nav class="rail" aria-label="Sections">
@@ -401,6 +563,7 @@ textarea.copy{width:100%;height:180px;margin-top:10px;border:1px solid var(--lin
         <div class="sechead"><h2>Our list</h2><span class="script" id="listsub"></span></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px"><button class="btn" id="copy" type="button">Copy our list</button><span id="copied" style="font-size:14px;font-weight:600"></span></div>
         <div id="copyarea"></div>
+        <div id="ideasbox"></div>
         <div class="cols" id="listcols"></div>
       </section>
 
@@ -454,7 +617,7 @@ const A = {
   bridge:{cat:'sights',n:'Dom Luís I bridge',a:'bridge',st:5,io:'out',t:'30 min',p:0,pt:'Free',addr:'Ponte Luís I',map:'Ponte Luís I Porto',desc:'The iron double-deck bridge over the Douro. The top deck gives the classic view over the whole city.',do:['Walk the top deck from the Sé side to Jardim do Morro in Gaia.','Or the lower deck from Ribeira to the Gaia quay.'],tips:['The top deck is shared with the metro and gets windy.']},
   clerigos:{cat:'sights',n:'Torre dos Clérigos',a:'tower',st:4,io:'mix',t:'1 hour',p:10,pt:'About €10',bk:1,addr:'Rua de São Filipe de Nery',map:'Torre dos Clérigos Porto',x:'24 Dec: 09:00 to 14:00',desc:'Porto\'s baroque bell tower, with a museum and church; climb it for the highest view over the rooftops.',do:['Narrow spiral steps to the top.','Church and museum included.'],tips:['Buy online to skip the ticket queue.','Normally open late in the Christmas season, but closes at 14:00 on the 24th.']},
   lello:{cat:'sights',n:'Livraria Lello',a:'books',st:4,io:'in',t:'45 to 60 min',p:15.95,pt:'€15.95, back as a book voucher',bk:2,addr:'Rua das Carmelitas 144',map:'Livraria Lello Porto',x:'Closed 25 Dec',desc:'A neo-Gothic bookshop from 1906 with a famous red carved staircase, often called the most beautiful bookshop in the world.',do:['See the staircase and stained-glass ceiling.','Use the ticket price towards a Lello Editions book.'],tips:['Buy a timed ticket online in advance.','Quieter at lunchtime and late afternoon.','In past years entry was free on Christmas Eve morning: check before paying.'],vs:'Expect crowds; it is beautiful but small. If time is short, Clérigos is next door.'},
-  bolsa:{cat:'sights',n:'Palácio da Bolsa',a:'palace',st:4,io:'in',t:'45 min tour',p:12,pt:'About €12',bk:1,addr:'Rua de Ferreira Borges',map:'Palácio da Bolsa Porto',x:'Closed 25 Dec',desc:'The 19th-century stock exchange palace, ending in the gilded Arab Room.',do:['Guided tour only, in several languages.'],tips:['Winter hours 09:00 to 12:30 and 14:00 to 17:30.','Buy at the door and pick an English tour slot; go early to get one.']},
+  bolsa:{cat:'sights',n:'Palácio da Bolsa',a:'palace',st:4,io:'in',t:'45 min tour',p:12,pt:'About €12',bk:1,addr:'Rua de Ferreira Borges',map:'Palácio da Bolsa Porto',x:'Closed 22 and 25 Dec',desc:'The 19th-century stock exchange palace, ending in the gilded Arab Room.',do:['Guided tour only, in several languages.'],tips:['Winter hours 09:00 to 12:30 and 14:00 to 17:30.','Buy at the door and pick an English tour slot; go early to get one.']},
   mcd:{cat:'food',n:'McDonald\'s Imperial',a:'gallery',st:3,io:'in',t:'30 min',p:8,pt:'Normal McDonald\'s prices',addr:'Praça da Liberdade 126',map:'McDonald\'s Imperial Porto',desc:'Often called the most beautiful McDonald\'s in the world: the 1930s Café Imperial with its eagle, chandeliers and stained glass.',do:['Look at the art deco glass and friezes.','Look for Portuguese-only items, such as a McBifana, if they\'re on the menu.'],tips:['A quick look costs nothing; good for a cheap lunch on a busy day.']},
 
   /* churches */
@@ -482,7 +645,7 @@ const A = {
   serralves:{cat:'shows',n:'Serralves',a:'gallery',st:3,io:'mix',t:'2 to 3 hours',p:24,pt:'€24 all areas, €12 museum, €15 park',addr:'Rua Dom João de Castro 210',map:'Fundação de Serralves Porto',x:'Closed 25 Dec; 24 Dec until 16:00',desc:'Contemporary art museum, a pink art deco villa and a big park with a treetop walk.',do:['Museum on a rainy day, park on a dry one.'],tips:['A bus ride west of the centre.','Better on a quiet day than squeezed in.']},
   casaMusica:{cat:'shows',n:'Casa da Música guided tour',a:'guitar',st:3,io:'in',t:'1 hour',p:12,pt:'About €10 to €12.50 (sources vary)',bk:1,addr:'Avenida da Boavista 604-610 (metro: Casa da Música)',map:'Casa da Música Porto',warn:['Check tour days over Christmas'],desc:'Porto\'s striking concert hall, a white cut-diamond of a building. The guided tour takes you through the halls and the tiled VIP room, even if we don\'t see a concert.',do:['English tours have run at 11:00 and 16:00.','Pair it with Serralves or the Boavista end of town; it\'s a metro ride from the centre.'],tips:['Buy on casadamusica.com; times can change around the holidays.','Lower priority: worth it only if we have a spare slot.']},
   fun3d:{cat:'shows',n:'3D Fun Art Museum',a:'gallery',st:2,io:'in',t:'1 hour',p:13,pt:'From about €13',addr:'Porto centre',map:'3D Fun Art Museum Porto',desc:'Optical-illusion paintings you pose inside for funny photos.',do:['Silly family photos; good with the Christmas jumpers.'],tips:['A rainy-day backup rather than a must.']},
-  wow:{cat:'shows',n:'World of Wine, Gaia',a:'glass',st:3,io:'in',t:'2 hours',p:null,pt:'Check prices',addr:'Rua do Choupelo, Vila Nova de Gaia',map:'World of Wine Porto',x:'Museums have opened every day in past years',desc:'Old port lodges turned into museums on wine, chocolate, cork and Porto\'s history, plus restaurants.',do:['The chocolate museum is a family favourite.'],tips:['A good rain backup in Gaia, next to Taylor\'s.']},
+  wow:{cat:'shows',n:'World of Wine, Gaia',a:'glass',st:3,io:'in',t:'2 hours',p:null,pt:'Check prices',addr:'Rua do Choupelo 39, Vila Nova de Gaia',map:'World of Wine Porto',x:'Museums have opened every day in past years',desc:'Old port lodges turned into museums on wine, chocolate, cork and Porto\'s history, plus restaurants.',do:['The chocolate museum is a family favourite.'],tips:['A good rain backup in Gaia, next to Taylor\'s.']},
   football:{cat:'shows',n:'FC Porto',a:'tv',st:2,io:'mix',t:'2 hours',p:null,pt:'Check prices',addr:'Estádio do Dragão',map:'Estádio do Dragão Porto',warn:['No home match during our trip'],desc:'FC Porto\'s next home league match is against Nacional on 27 December, the day after we fly.',do:['A stadium and museum tour instead.'],tips:['Check tour times on the day; the metro goes straight there.']},
 
   /* experiences */
@@ -569,6 +732,7 @@ const BOOK = [
 
 /* ---------- tips ---------- */
 const TIPS = [
+  ['Use it like an app',['On iPhone, open the site in Safari, tap Share, then Add to Home Screen. It then opens full screen like an app.','Tap any place for details, directions, booking links and votes. Swipe the details down to close them.','Quick vote (in Explore or Our list) is the fastest way to give your yes, maybe or no.','Got an idea that isn\'t here? Add it under Family ideas in Our list.']],
   ['Getting around',['The centre is walkable, but the hills slow you down: plan fewer things per day than you think.','Bolt is often slightly cheaper than Uber: check both apps before each ride.','Rides cost more late at night.','Metro: each person taps their own ticket or bank card, every journey.','Tram 1 doesn\'t take Andante: pay the driver €6.']],
   ['Weather',['December usually brings some rain: pack a small umbrella and shoes with grip, as wet cobbles are slippery.','Forecast for us: dry and cloudy 22 to 24, sunny 25 and 26. Keep the river and viewpoints for the sunny days.','If it rains, use the "Rain-proof" filter in Ideas.']],
   ['Money savers',['The Livraria Lello ticket counts towards a Lello Editions book, so buy one there.','Eat a street or two back from the Ribeira quay: the same dishes cost less.','Bread, olives and butter put on the table are charged if you eat them: send them back if you don\'t want them.','Tipping isn\'t expected; round up or leave 5 to 10% for good service.','Gazela prefers cash; carry some euros.']],
@@ -617,6 +781,54 @@ const priceTxt = x => x.p===null||x.p===undefined ? 'Check' : x.p===0 ? 'Free' :
 const DAYOF = {};
 D.forEach(d=>d.slots.forEach(([when,label,opts])=>opts.forEach(o=>{(DAYOF[o]=DAYOF[o]||[]).push(`${d.dow} ${d.num}, ${label.toLowerCase()||when}`);})));
 
+/* ---------- links, crowds, walking ---------- */
+const G = q => 'https://www.google.com/search?q=' + encodeURIComponent(q);
+const TA = n => 'https://www.tripadvisor.co.uk/Search?q=' + encodeURIComponent(n + ' Porto');
+const FLAT = 'Rua de Trás 31, 4050-615 Porto';
+const BOOKURL = {
+  lello:['https://livrarialello.pt/en/','Buy tickets'],
+  clerigos:['https://torredosclerigos.pt/','Buy tickets'],
+  bolsa:['https://booking.visitportoandnorth.travel/en/experiences/palacio-da-bolsa/guided-tour-of-the-palacio-da-bolsa/','Book the tour'],
+  taylors:['https://www.taylor.pt/en/visit-taylors/book-your-tickets','Book tickets'],
+  fadoCalem:['https://www.calem.pt/en','Calém website'],
+  fadoGuitarra:['https://www.casadaguitarra.pt','Book fado'],
+  serralves:['https://serralves.pt/en/visitar-serralves','Tickets'],
+  casaMusica:['https://casadamusica.com/en/casa-da-musica-tours/','Book a tour'],
+  wow:['https://www.tiqets.com/en/wow-porto-tickets-l190098/','Tickets'],
+  braga:['https://www.cp.pt','Train times (CP)'], guimaraes:['https://www.cp.pt','Train times (CP)'], aveiro:['https://www.cp.pt','Train times (CP)'], douro:['https://www.cp.pt','Train times (CP)']
+};
+const BUSY = {
+  lello:{h:[2,3,3,3,3,3,3,3,2,2,1,null,null],best:'Right at 9:00, or after 18:00'},
+  clerigos:{h:[1,2,2,3,3,3,3,2,2,1,null,null,null],best:'At opening or in the last hour'},
+  saoBento:{h:[1,2,2,2,2,2,2,2,2,1,1,1,0],best:'Before 10:00'},
+  ribeira:{h:[0,1,1,2,2,2,2,2,3,3,3,2,2],best:'Morning for photos, evening for the buzz'},
+  bridge:{h:[0,1,1,2,2,2,2,3,3,2,1,1,1],best:'Sunset, around 17:00, is busiest and best'},
+  morro:{h:[0,0,1,1,1,1,2,3,3,1,1,0,0],best:'Arrive 30 minutes before sunset'},
+  bolhao:{h:[1,2,3,3,3,2,2,2,1,null,null,null,null],best:'Mid-morning'},
+  manteigaria:{h:[1,2,2,2,2,2,2,2,2,2,1,1,null],best:'Any time: the queue moves fast'},
+  castro:{h:[1,1,2,2,2,2,2,2,2,1,1,null,null],best:'Morning'},
+  santiago:{h:[null,null,0,1,3,3,1,0,1,2,3,3,2],best:'Before 12:30 or after 14:30'},
+  conga:{h:[0,0,1,2,3,3,2,1,1,2,3,3,2],best:'Around 16:00'},
+  gazela:{h:[null,null,null,1,3,3,1,1,1,2,3,3,2],best:'Mid-afternoon'},
+  guedes:{h:[0,0,1,2,3,3,2,1,1,2,3,2,1],best:'Late morning'},
+  se:{h:[1,1,2,2,2,2,2,2,1,null,null,null,null],best:'Early morning'},
+  saoFrancisco:{h:[1,1,2,2,2,2,2,2,2,1,null,null,null],best:'First thing'},
+  taylors:{h:[null,1,1,2,2,2,2,2,2,1,null,null,null],best:'Late morning'},
+  bolsa:{h:[1,2,2,2,null,2,2,2,1,null,null,null,null],best:'First tour of the morning'},
+  cordoaria:{h:[null,0,0,1,1,1,1,2,2,3,3,2,null],best:'Before 17:00 is calmer; lights after dark'},
+  aliados:{h:[0,0,1,1,1,1,1,2,2,3,3,2,1],best:'After dark for the lights'},
+  cruise:{h:[null,1,1,2,2,2,2,1,null,null,null,null,null],best:'Late-morning sailings'},
+  gaia:{h:[0,0,1,1,2,2,2,2,2,2,2,1,1],best:'Afternoon, then cross back at sunset'}
+};
+const hav = (a,b) => { const R=6371000, r=Math.PI/180, dLa=(b[0]-a[0])*r, dLo=(b[1]-a[1])*r; const s=Math.sin(dLa/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(s)); };
+const walkMin = k => { const l=LL[k]; if(!l) return null; return Math.max(2, Math.round(hav(HOME,l)*1.35/75)); };
+const walkTxt = k => { const w=walkMin(k); if(w===null) return ''; return w>35 ? 'Metro or taxi from the flat' : `${w} min walk from the flat`; };
+const DIR = (q,w) => 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(FLAT) + '&destination=' + encodeURIComponent(q) + '&travelmode=' + (w!==null&&w>35?'transit':'walking');
+const lisbon = () => { const f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()); const g=t=>f.find(p=>p.type===t).value; return {date:`${g('year')}-${g('month')}-${g('day')}`, hm:`${g('hour')}:${g('minute')}`, h:+g('hour')}; };
+const NOW = lisbon();
+const TODAYID = NOW.date.startsWith('2026-12-') && D.some(d=>d.id===NOW.date.slice(8)) ? NOW.date.slice(8) : null;
+const daysToGo = Math.round((Date.UTC(2026,11,22) - Date.UTC(+NOW.date.slice(0,4), +NOW.date.slice(5,7)-1, +NOW.date.slice(8,10)))/864e5);
+
 /* ---------- family ---------- */
 const FAM = [['Alex','A','#3B6FD4'],['Marie-Eva','ME','#D14F86'],['Papa','P','#2E8B6A'],['Maman','M','#8A5CD1']];
 const VN = {y:'yes',m:'maybe',n:'no'};
@@ -660,6 +872,7 @@ function pushVotes(){
 }
 function onVotesChanged(ks){
   ks.forEach(refreshFam);
+  if(SHEET&&ks.includes(SHEET)){ const sc=document.querySelector('.sheet-card').scrollTop; $('sheetbody').innerHTML=sheetHtml(SHEET); document.querySelector('.sheet-card').scrollTop=sc; }
   if(S.view==='explore'&&ks.includes(S.sel)) renderDetail();
   if(S.view==='list') renderList();
 }
@@ -763,7 +976,7 @@ function fit(m, keys){
 function applyVB(m){
   const v=m.vb; m.svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);
   const r = m.svg.getBoundingClientRect(); const k = r.width ? v.w/r.width : 1; m.k=k;
-  m.svg.querySelectorAll('.pin').forEach(g=>{ const s = k; g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${s.toFixed(3)})`); });
+  m.svg.querySelectorAll('.pin').forEach(g=>{ const s = k*(g.dataset.pin===m.hover?1.35:1); g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${s.toFixed(3)})`); });
   m.svg.querySelectorAll('.mlab,.mriver').forEach(t=>t.style.fontSize='');
   placeChips(m); queueTiles(m);
 }
@@ -794,15 +1007,17 @@ function updateTiles(m){
 }
 function placeChips(m){
   const ch = m.wrap.querySelector('.chips');
-  if(!m.sel || !pos(m.sel) || !m.keys.includes(m.sel) || m.numbered){ ch.hidden=true; return; }
-  const p=pos(m.sel), v=m.vb, r=m.svg.getBoundingClientRect(), wr=m.wrap.getBoundingClientRect();
+  const key = m.hover && m.hover!=='home' ? m.hover : (m.numbered ? null : m.sel);
+  if(!key || !A[key] || !pos(key) || !m.keys.includes(key)){ ch.hidden=true; return; }
+  const p=pos(key), v=m.vb, r=m.svg.getBoundingClientRect(), wr=m.wrap.getBoundingClientRect();
   const sx=(p.x-v.x)/v.w*r.width + (r.left-wr.left), sy=(p.y-v.y)/v.h*r.height + (r.top-wr.top);
   if(sx<0||sy<0||sx>wr.width||sy>wr.height){ ch.hidden=true; return; }
-  const x=A[m.sel];
+  const x=A[key], w=walkMin(key);
   const pr = x.p===null||x.p===undefined ? ['?','Price to check'] : x.p===0 ? ['Free','Entry'] : [eur(x.p),'Per person'];
-  ch.innerHTML = `<span><b>${pr[0]}</b><small>${pr[1]}</small></span>${x.st?`<span><b>${x.st}/5</b><small>Our pick</small></span>`:''}${x.bk?`<span><b>${x.bk===2?'Book':'Maybe'}</b><small>${x.bk===2?'Ahead':'Worth booking'}</small></span>`:`<span><b>${x.io==='in'?'Dry':'Out'}</b><small>${x.io?IO[x.io]:'Weather'}</small></span>`}`;
-  ch.hidden=false; const cw=ch.offsetWidth, chh=ch.offsetHeight; ch.style.left=Math.max(10,Math.min(wr.width-cw-10,sx-cw/2))+'px'; ch.style.top=(sy-chh-34>8? sy-chh-34 : sy+30)+'px';
+  ch.innerHTML = `<span class="cn"><b>${esc(x.n)}</b></span><span><b>${pr[0]}</b><small>${pr[1]}</small></span>${w!==null&&w<=35?`<span><b>${w}′</b><small>Walk</small></span>`:''}${x.st?`<span><b>${x.st}/5</b><small>Our pick</small></span>`:''}`;
+  ch.hidden=false; const cw=ch.offsetWidth, chh=ch.offsetHeight; ch.style.left=Math.max(10,Math.min(wr.width-cw-10,sx-cw/2))+'px'; ch.style.top=(sy-chh-30>8? sy-chh-30 : sy+28)+'px';
 }
+function hoverPin(id,k){ const m=MAPS[id]; if(!m||m.hover===k) return; m.hover=k; applyVB(m); document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl')); if(k) document.querySelectorAll(`[data-hk="${k}"]`).forEach(e=>e.classList.add('hl')); }
 function attachPanZoom(m){
   const svg=m.svg; let drag=null, moved=false; const pts=new Map(); let pinch=null;
   const toUser=(cx,cy)=>{const r=svg.getBoundingClientRect(),v=m.vb;return [v.x+(cx-r.left)/r.width*v.w, v.y+(cy-r.top)/r.height*v.h];};
@@ -816,14 +1031,16 @@ function attachPanZoom(m){
     const r=svg.getBoundingClientRect(); m.vb={...drag.vb,x:drag.vb.x-dx/r.width*drag.vb.w,y:drag.vb.y-dy/r.height*drag.vb.h}; applyVB(m);});
   const end=e=>{pts.delete(e.pointerId); if(pts.size<2) pinch=null; svg.classList.remove('drag'); if(!pts.size){ const wasMoved=moved; drag=null; setTimeout(()=>moved=false,0); if(!wasMoved && e.type==='pointerup'){ const g=e.target.closest('.pin'); if(g) pinClick(m,g.dataset.pin);} } };
   svg.addEventListener('pointerup',end); svg.addEventListener('pointercancel',end);
+  svg.addEventListener('pointerover',e=>{ if(e.pointerType!=='mouse') return; const g=e.target.closest('.pin'); hoverPin(m.id, g?g.dataset.pin:null); });
+  svg.addEventListener('pointerleave',()=>hoverPin(m.id,null));
   svg.addEventListener('keydown',e=>{const g=e.target.closest('.pin'); if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pinClick(m,g.dataset.pin);}});
   m.wrap.querySelector('.zoom').addEventListener('click',e=>{const b=e.target.closest('[data-z]'); if(!b) return; const r=svg.getBoundingClientRect(); if(b.dataset.z==='fit'){ fit(m,m.keys); applyVB(m); return;} zoomAt(b.dataset.z==='in'?1/1.4:1.4, r.left+r.width/2, r.top+r.height/2);});
 }
 function centreOn(m,k){ const p=pos(k); if(!p) return; const v=m.vb; const r=m.svg.getBoundingClientRect(); const w=Math.min(v.w,Math.max(700,(r.width||600)*1.9)); const h=v.h*w/v.w; m.vb={x:p.x-w/2,y:p.y-h*0.55,w,h}; applyVB(m); }
 function pinClick(m,k){
   if(k==='home'){ window.open(M('Rua de Trás 31, 4050-615 Porto'),'_blank','noopener'); return; }
-  if(m.id==='explore'){ S.sel=k; save(); renderDetail(); drawExploreMap(false); markResult(); }
-  else { const el=document.querySelector(`[data-stop="${k}"]`); if(el){ el.scrollIntoView({block:'center'}); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),900);} m.sel=k; }
+  if(m.id==='explore'){ if(S.sel===k){ openSheet(k); return; } S.sel=k; save(); renderDetail(); drawExploreMap(false); markResult(); }
+  else { openSheet(k); }
 }
 addEventListener('resize',()=>Object.values(MAPS).forEach(m=>{ if(m.vb){ const r=m.wrap.getBoundingClientRect(); if(r.width){ const asp=r.height/r.width; const cy=m.vb.y+m.vb.h/2; m.vb.h=m.vb.w*asp; m.vb.y=cy-m.vb.h/2; applyVB(m);} } }));
 
@@ -832,29 +1049,25 @@ const chosen = (d,i,opts) => { const v = S.pick[d.id+'-'+i]; return opts.include
 function cost(d){ let t=0,unk=false; d.slots.forEach(([, , o],i)=>{const x=A[chosen(d,i,o)]; if(x.p===null||x.p===undefined) unk=true; else t+=x.p;}); return {t:t*4,unk}; }
 const wxIcon = id => WX[id].startsWith('Sunny') ? 'i-sun' : 'i-cloud';
 function renderDays(){
-  $('days').innerHTML = D.map(d=>`<button class="dt" role="tab" id="tab-${d.id}" aria-selected="${d.id===S.day}" data-d="${d.id}"><span><span class="w">${d.dow}</span><span class="n" style="display:block">${d.num}</span></span><svg aria-hidden="true"><use href="#${wxIcon(d.id)}"/></svg><span class="l">${esc(d.short)}</span><span class="t">${esc(WX[d.id].split(' · ')[1])}</span></button>`).join('');
+  $('days').innerHTML = D.map(d=>`<button class="dt" role="tab" id="tab-${d.id}" aria-selected="${d.id===S.day}" data-d="${d.id}"><span><span class="w">${d.dow}</span><span class="n" style="display:block">${d.num}</span></span><svg aria-hidden="true"><use href="#${wxIcon(d.id)}"/></svg>${d.id===TODAYID?'<em class="today">Today</em>':''}<span class="l">${esc(d.short)}</span><span class="t">${esc(WX[d.id].split(' · ')[1])}</span></button>`).join('');
 }
-function mini(k, stopNo){
-  const x=A[k]; const travel = x.cat==='travel';
-  const tags=[`<span class="tag cat">${esc(catName(x.cat))}</span>`].concat(x.io?[`<span class="tag">${IO[x.io]}</span>`]:[]).concat(x.bk?[`<span class="tag${x.bk===2?' warn':''}">${BK[x.bk]}</span>`]:[]).concat(x.x?[`<span class="tag">${esc(x.x)}</span>`]:[]).concat((x.warn||[]).map(w=>`<span class="tag warn">${esc(w)}</span>`));
-  const more=(x.do&&x.do.length)||(x.tips&&x.tips.length)||x.vs;
-  return `<article class="panel mini${travel?' travel':''}" data-stop="${k}">${photo(k,!travel)}<div class="tx">
-    <h3>${esc(x.n)}</h3>${travel?'':stars(x.st)}
-    <div class="meta">${x.t?`<span>Time <b>${esc(x.t)}</b></span>`:''}${x.pt?`<span>Price <b>${esc(x.pt)}</b></span>`:''}</div>
-    ${travel?(x.tips&&x.tips.length?`<p class="d" style="font-size:14px">${esc(x.tips[0])}</p>`:''):`<div style="margin-top:6px">${tags.join('')}</div>`}
-    ${x.desc?`<p class="d">${esc(x.desc)}</p>`:''}
-    ${x.addr&&!travel?`<p class="addr">${esc(x.addr)}</p>`:''}
-    ${more&&!travel?`<details><summary>What to do and tips</summary>${x.do&&x.do.length?`<h4>What to do there</h4><ul>${x.do.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}${x.tips&&x.tips.length?`<h4>Good to know</h4><ul>${x.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}${x.vs?`<p class="vs">${esc(x.vs)}</p>`:''}</details>`:''}
-    ${x.map&&x.map!=='Porto'&&!travel?`<div class="links"><a class="g" href="${M(x.map)}" target="_blank" rel="noopener">Google Maps</a><a href="${AM(x.map)}" target="_blank" rel="noopener">Apple Maps</a>${LL[k]?`<a href="#place-${k}">On our map</a>`:''}</div>`:''}
-    ${!travel?`<div class="vrow">${famHtml(k)}<span class="vlab">Your vote</span></div>`+voteHtml(k):''}
-  </div></article>`;
+function mini(k){
+  const x=A[k], travel=x.cat==='travel', w=walkMin(k);
+  const sub=[x.t, travel?x.pt:priceTxt(x), (!travel&&w!==null&&w<=35)?`${w} min walk`:''].filter(Boolean);
+  return `<button type="button" class="prow${travel?' travel':''}" data-open="${k}" data-stop="${k}" data-hk="${k}" data-hm="plan"><span class="pth">${photo(k,false)}</span><span class="ptx"><b>${esc(x.n)}</b><span class="pm">${esc(sub.join(' · '))}</span>${travel&&x.tips&&x.tips[0]?`<span class="pt2">${esc(x.tips[0])}</span>`:''}${!travel?`<span class="pf">${famHtml(k)}${x.x?`<span class="px">${esc(x.x)}</span>`:''}${x.bk===2?'<span class="px warn">Book ahead</span>':''}</span>`:''}</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button>`;
 }
-const voteHtml = k => `<div class="vote" role="group" aria-label="${S.me?esc(S.me)+'\'s':'Your'} vote on ${esc(A[k].n)}">${[['y','Yes'],['m','Maybe'],['n','No']].map(([c,l])=>`<button type="button" data-k="${k}" data-v="${c}" aria-pressed="${S.vote[k]===c}">${l}</button>`).join('')}</div>`;
+const voteHtml = k => `<div class="vote" role="group" aria-label="${S.me?esc(S.me)+'\'s':'Your'} vote on ${esc((A[k]||UIDEAS[k]||{n:''}).n)}">${[['y','Yes'],['m','Maybe'],['n','No']].map(([c,l])=>`<button type="button" data-k="${k}" data-v="${c}" aria-pressed="${S.vote[k]===c}">${l}</button>`).join('')}</div>`;
+function nextUp(d){
+  if(d.id!==TODAYID) return '';
+  const i=d.slots.findIndex(s=>s[0]>=NOW.hm); if(i<0) return '';
+  const [when,label,opts]=d.slots[i]; const k=chosen(d,i,opts);
+  return `<button type="button" class="nextup" data-open="${k}"><small>Next up · ${esc(when)} ${esc(label)}</small><b>${esc(A[k].n)}</b><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button>`;
+}
 function renderPlan(refit=true){
   renderDays();
   const d = D.find(x=>x.id===S.day)||D[0], c = cost(d);
   $('dayhead').innerHTML = `<div class="dayhead"><div><h2>${d.dow} ${d.num} Dec <span class="script">${esc(d.title)}</span></h2><p>${esc(WX[d.id])} (forecast on 21 Dec)</p></div><div class="costchip"><b>${eur(c.t)}${c.unk?'+':''}</b><span>rough cost for the 4 of us</span></div></div>
-  <div class="note"><p>${esc(d.open)}</p><p><b>If it rains:</b> ${d.rain.map(k=>`<a href="#place-${k}">${esc(A[k].n)}</a>`).join(', ')}.</p></div>`;
+  ${nextUp(d)}<div class="note"><p>${esc(d.open)}</p><p><b>If it rains:</b> ${d.rain.map(k=>`<a href="#place-${k}">${esc(A[k].n)}</a>`).join(', ')}.</p></div>`;
   const stops=[]; const num={};
   d.slots.forEach(([, , o],i)=>{const k=chosen(d,i,o); if(LL[k] && !['airport','metroIn'].includes(k) && !stops.includes(k)){ stops.push(k); num[k]=stops.length; }});
   $('slots').innerHTML = d.slots.map(([when,label,opts,q],i)=>{const v=chosen(d,i,opts);return `<section class="slot"><div class="when">${when}<small>${esc(label)}</small>${num[v]?`<span class="num" title="Pin ${num[v]} on the map">${num[v]}</span>`:''}</div><div>
@@ -876,7 +1089,7 @@ const FILTERS = [
   ['v','Votes',[['all','Votes: all'],['fav','Family favourites'],['y','My yeses'],['none','I haven\'t voted']]]
 ];
 function renderFilters(){
-  $('filters').innerHTML = FILTERS.map(([f,l,opts])=>`<label class="sel${S.f[f]!=='all'?' on':''}"><span class="sr">${l}</span><select data-f="${f}">${opts.map(([v,t])=>`<option value="${v}"${S.f[f]===v?' selected':''}>${esc(t)}</option>`).join('')}</select></label>`).join('') + (Object.values(S.f).some(v=>v!=='all')||Q?`<button type="button" class="chip" id="clearf">Clear filters</button>`:'');
+  $('filters').innerHTML = `<button type="button" class="qv" data-deck="1"><svg aria-hidden="true"><use href="#i-cards"/></svg>Quick vote</button>` + FILTERS.map(([f,l,opts])=>`<label class="sel${S.f[f]!=='all'?' on':''}"><span class="sr">${l}</span><select data-f="${f}">${opts.map(([v,t])=>`<option value="${v}"${S.f[f]===v?' selected':''}>${esc(t)}</option>`).join('')}</select></label>`).join('') + (Object.values(S.f).some(v=>v!=='all')||Q?`<button type="button" class="chip" id="clearf">Clear filters</button>`:'');
 }
 function matches(){
   const q=Q.trim().toLowerCase();
@@ -902,19 +1115,14 @@ function gauge(n){
   return `<svg class="gauge" viewBox="0 0 220 118" role="img" aria-label="${n||0} of 4 want to go"><path d="M30 104 A80 80 0 0 1 190 104" fill="none" stroke="#EEF2F0" stroke-width="22" stroke-linecap="round"/><path d="M30 104 A80 80 0 0 1 190 104" fill="none" stroke="#F0A21B" stroke-width="22" stroke-linecap="round" stroke-dasharray="${(L*f).toFixed(1)} ${L.toFixed(1)}"${n?'':' opacity="0"'}/><text x="110" y="92" text-anchor="middle" font-size="36" font-weight="400">${n||0}/4</text><text x="110" y="112" text-anchor="middle" font-size="12" fill="#6F7672">want to go</text></svg>`;
 }
 function renderDetail(){
-  const k=S.sel, x=A[k]; if(!x){ $('detail').innerHTML=''; return; }
-  const more=(x.do&&x.do.length)||(x.tips&&x.tips.length)||x.vs;
-  const tiles=[['i-clock','Time',x.t||'Flexible'],['i-euro','Price',priceTxt(x)],['i-ticket','Booking',BK[x.bk||0]],['i-umb','Weather',x.io?IO[x.io]:'Any']];
-  $('detail').innerHTML = `<article class="panel dcard"><span class="tag cat">${esc(catName(x.cat))}</span>${x.x?`<span class="tag">${esc(x.x)}</span>`:''}${(x.warn||[]).map(w=>`<span class="tag warn">${esc(w)}</span>`).join('')}
-    <h2>${esc(x.n)}</h2>${stars(x.st)}
-    ${x.desc?`<p class="d">${esc(x.desc)}</p>`:''}
-    <div class="tiles">${tiles.map(([ic,a,b])=>`<div class="tile"><i><svg aria-hidden="true"><use href="#${ic}"/></svg></i><small>${a}</small><b>${esc(b)}</b></div>`).join('')}</div>${x.pt&&x.p!==0?`<p class="where">Price: ${esc(x.pt)}</p>`:''}
-    ${x.addr?`<p class="where">${esc(x.addr)}</p>`:''}
-    ${more?`<details><summary>What to do and tips</summary>${x.do&&x.do.length?`<h4>What to do there</h4><ul>${x.do.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}${x.tips&&x.tips.length?`<h4>Good to know</h4><ul>${x.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}${x.vs?`<p class="vs">${esc(x.vs)}</p>`:''}</details>`:''}
-    ${x.map&&x.map!=='Porto'?`<div class="links"><a class="g" href="${M(x.map)}" target="_blank" rel="noopener">Google Maps</a><a href="${AM(x.map)}" target="_blank" rel="noopener">Apple Maps</a><a href="${P(x.map)}" target="_blank" rel="noopener">More photos</a></div>`:''}
-  </article>
-  <article class="panel pcard">${photo(k)}<div class="cap"><span>${esc(x.n)}</span><span>${esc(priceTxt(x))}</span></div></article>
-  <article class="panel gcard"><div class="hd"><div><h3>Family vote</h3><p class="s">${SYNC==='shared'?'Shared with everyone':'Saved on this device for now'}</p></div>${famHtml(k,true)}</div>${gauge(tally(k).y)}<ul class="who4">${FAM.map(([n,i,c])=>{const v=VOTES[n][k];return `<li><i class="av ${v||'nv'}" style="--c:${c}">${i}</i>${esc(n)}<b class="${v||''}">${v?VN[v]:'–'}</b></li>`;}).join('')}</ul><p class="inplan">${DAYOF[k]?'In the plan: '+esc(DAYOF[k].join('; ')):'Not in the day plan yet'}</p>${S.me?`<p class="vlab" style="margin:10px 0 0">Your vote, ${esc(S.me)}</p>`:`<button type="button" class="chip" data-pick="1" style="margin-top:10px">Choose who you are to vote</button>`}${voteHtml(k)}</article>`;
+  $('detail').innerHTML='';
+  const m=MAPS.explore; if(!m) return;
+  let pk=m.wrap.querySelector('.peek'); if(!pk){ pk=document.createElement('button'); pk.type='button'; pk.className='peek'; m.wrap.appendChild(pk); }
+  const k=S.sel, x=A[k]; if(!x){ pk.hidden=true; return; }
+  const w=walkMin(k);
+  pk.dataset.open=k; pk.hidden=false;
+  pk.innerHTML=`<span class="pth">${photo(k,false)}</span><span class="ptx"><b>${esc(x.n)}</b><span class="pm">${esc([catName(x.cat),priceTxt(x),w!==null&&w<=35?w+' min walk':''].filter(Boolean).join(' · '))}</span>${famHtml(k)}</span><span class="more">Details</span>`;
+  if(SHEET===k) $('sheetbody').innerHTML=sheetHtml(k);
 }
 function renderResults(){
   const ks=matches();
@@ -922,10 +1130,10 @@ function renderResults(){
   $('countsub').textContent = Q ? `matching “${Q}”` : (S.f.cat!=='all'? catName(S.f.cat).toLowerCase() : 'to choose from');
   $('catnote').innerHTML = NOTES[S.f.cat]?`<p class="catnote note">${esc(NOTES[S.f.cat])}</p>`:'';
   const vc={y:'#141414',m:'#F0A21B',n:'#C9D0CC'};
-  $('results').innerHTML = ks.map(k=>{const x=A[k];return `<button type="button" class="panel rc" data-sel="${k}" aria-current="${k===S.sel}">${photo(k,false)}<span class="tx"><h3>${esc(x.n)}</h3><span class="row"><span>${esc(catName(x.cat))}</span><span>${esc(priceTxt(x))}</span></span><span class="row" style="margin-top:4px">${stars(x.st,false)||'<span></span>'}${famHtml(k)}</span></span></button>`;}).join('') || '<p>Nothing matches these filters.</p>';
+  $('results').innerHTML = ks.map(k=>{const x=A[k];return `<button type="button" class="panel rc" data-sel="${k}" data-hk="${k}" data-hm="explore" aria-current="${k===S.sel}">${photo(k,false)}<span class="tx"><h3>${esc(x.n)}</h3><span class="row"><span>${esc(catName(x.cat))}</span><span>${esc(priceTxt(x))}</span></span>${walkMin(k)!==null&&walkMin(k)<=35?`<span class="row"><span>${walkMin(k)} min walk</span></span>`:''}<span class="row" style="margin-top:4px">${stars(x.st,false)||'<span></span>'}${famHtml(k)}</span></span></button>`;}).join('') || '<p>Nothing matches these filters.</p>';
 }
 function markResult(){ document.querySelectorAll('#results [data-sel]').forEach(b=>b.setAttribute('aria-current',b.dataset.sel===S.sel)); }
-function renderExplore(refit=true){ renderFilters(); renderResults(); renderDetail(); drawExploreMap(refit); }
+function renderExplore(refit=true){ renderFilters(); renderResults(); drawExploreMap(refit); renderDetail(); }
 
 /* ---------- bookings, list, tips ---------- */
 function renderBooks(){
@@ -945,6 +1153,9 @@ function renderList(){
   const some = voted.filter(k=>!fav.includes(k)&&score(k)>0).sort((a,b)=>score(b)-score(a));
   const out = voted.filter(k=>score(k)<=0&&tally(k).y===0).sort((a,b)=>score(a)-score(b));
   $('listsub').textContent = `${fav.length} favourites so far`;
+  renderIdeas();
+  const left = S.me ? IDEA_KEYS.filter(k=>!S.vote[k]).length : IDEA_KEYS.length;
+  $('copyarea').innerHTML = left ? `<button type="button" class="deckcta" data-deck="1"><svg aria-hidden="true"><use href="#i-cards"/></svg><span><b>Quick vote</b><small>${left} ideas you haven't voted on yet. Swipe right for yes, left for no.</small></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button>` : '';
   const row = k => `<li><a href="#place-${k}" style="text-decoration:none">${esc(A[k].n)}</a>${famHtml(k)}<span class="e">${esc(priceTxt(A[k]))}</span></li>`;
   const col=(t,bg,ks,empty)=>`<div class="panel"><div class="phead"><span class="dot" style="background:${bg}"></span><h3>${t}</h3></div><ul class="lst fam-l">${ks.length?ks.map(row).join(''):`<li class="e">${empty}</li>`}</ul></div>`;
   const prog = `<div class="panel"><div class="phead"><svg><use href="#i-heart"/></svg><h3>Who has voted</h3></div><ul class="lst">${FAM.map(([n,i,c])=>{const cnt=IDEA_KEYS.filter(k=>VOTES[n][k]).length;return `<li class="prog"><i class="av y" style="--c:${c}">${i}</i>${esc(n)}<span class="bar"><span style="width:${Math.round(cnt/IDEA_KEYS.length*100)}%"></span></span><span class="e">${cnt} of ${IDEA_KEYS.length}</span></li>`;}).join('')}</ul></div>`;
@@ -952,6 +1163,125 @@ function renderList(){
    `<div class="panel"><div class="phead"><svg><use href="#i-cal"/></svg><h3>Our day plan</h3></div><ul class="lst">${D.map(d=>`<li><a href="#day-${d.id}" style="text-decoration:none">${d.dow} ${d.num}</a> <span class="e">${esc(d.slots.map(([, , o],i)=>A[chosen(d,i,o)].n).filter((v,i,a)=>!/^(Flight|Metro|Drop|Check|Rest)/.test(v)).join(', '))}</span></li>`).join('')}</ul></div>`;
 }
 function renderTips(){ $('tipbox').innerHTML = TIPS.map(([h,l],i)=>`<div class="panel"><div class="phead"><svg><use href="#i-bulb"/></svg><h3>${esc(h)}</h3></div><ul>${l.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`).join(''); }
+
+/* ---------- family ideas ---------- */
+let UIDEAS = {};
+try{ const c=JSON.parse(localStorage.getItem('porto-ideas')||'null'); if(c) UIDEAS=c; }catch(e){}
+const cacheIdeas = () => { try{ localStorage.setItem('porto-ideas',JSON.stringify(UIDEAS)); }catch(e){} };
+const IURL = p => `https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/porto-ideas${p||''}?key=${FB.apiKey}`;
+async function pullIdeas(){
+  if(!FB) return;
+  try{
+    const r=await fetch(IURL('')); if(!r.ok) throw new Error(r.status);
+    const d=await r.json(); const o={};
+    (d.documents||[]).forEach(doc=>{ const id=doc.name.split('/').pop(), f=doc.fields||{}; o['u_'+id]={n:(f.t&&f.t.stringValue)||'',note:(f.note&&f.note.stringValue)||'',by:(f.by&&f.by.stringValue)||'',at:(f.at&&f.at.timestampValue)||''}; });
+    const ch=JSON.stringify(o)!==JSON.stringify(UIDEAS); UIDEAS=o; cacheIdeas(); if(ch&&S.view==='list') renderIdeas();
+  }catch(e){}
+}
+async function addIdea(title,note){
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6), at=new Date().toISOString();
+  UIDEAS['u_'+id]={n:title,note,by:S.me,at}; cacheIdeas(); renderIdeas();
+  if(FB){ try{ await fetch(IURL('/'+id),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{t:{stringValue:title},note:{stringValue:note},by:{stringValue:S.me},at:{timestampValue:at}}})}); }catch(e){} }
+}
+async function delIdea(k){
+  delete UIDEAS[k]; cacheIdeas(); renderIdeas();
+  if(FB){ try{ await fetch(IURL('/'+k.slice(2)),{method:'DELETE'}); }catch(e){} }
+}
+function renderIdeas(){
+  const box=$('ideasbox'); if(!box) return;
+  const ks=Object.keys(UIDEAS).sort((a,b)=>(score(b)-score(a))||((UIDEAS[b].at||'')>(UIDEAS[a].at||'')?1:-1));
+  const open = box.querySelector('#ideaform') && !box.querySelector('#ideaform').hidden;
+  box.innerHTML = `<div class="panel ideas"><div class="phead"><svg><use href="#i-bulb"/></svg><h3>Family ideas</h3><button type="button" class="chip" data-addidea="1" style="margin-left:auto">+ Suggest one</button></div>
+  <form class="ideaform" id="ideaform"${open?'':' hidden'}><input name="t" maxlength="80" placeholder="Your idea" required><textarea name="note" maxlength="400" rows="3" placeholder="Details (optional)"></textarea><div class="ifoot"><span class="vlab">${S.me?'Suggested by '+esc(S.me):'You\'ll be asked who you are'}</span><button class="btn" type="submit">Add idea</button></div></form>
+  <ul class="ilist">${ks.length?ks.map(k=>{const u=UIDEAS[k]; const p=FAM.find(f=>f[0]===u.by)||[u.by||'?','?','#9AA19D']; return `<li><div class="ih"><i class="av y" style="--c:${p[2]}" title="Suggested by ${esc(u.by)}">${p[1]}</i><div class="it"><b>${esc(u.n)}</b><small>Suggested by ${esc(u.by)}</small></div>${u.by===S.me?`<button type="button" class="ix" data-delidea="${k}" aria-label="Delete this idea">Delete</button>`:''}</div>${u.note?`<p>${esc(u.note)}</p>`:''}<div class="vrow">${famHtml(k)}<span class="vlab">${tally(k).y} of 4 keen</span></div>${voteHtml(k)}</li>`;}).join(''):'<li class="e">No ideas yet. Add the first one.</li>'}</ul></div>`;
+}
+
+/* ---------- detail sheet ---------- */
+let SHEET=null, SHEET_PUSHED=false;
+function crowdHtml(b){
+  const now = TODAYID ? NOW.h : -1;
+  return `<div class="crowd"><div class="ch"><h4>How busy it gets</h4><span>Best: ${esc(b.best)}</span></div><div class="bars">${b.h.map((v,i)=>`<i class="${v===null?'cl':'l'+v}${now===9+i?' now':''}" style="height:${v===null?5:12+v*13}px" title="${9+i}:00 ${v===null?'closed or unknown':['quiet','moderate','busy','packed'][v]}"></i>`).join('')}</div><div class="hrs"><span>9:00</span><span>12:00</span><span>15:00</span><span>18:00</span><span>21:00</span></div><p class="cnote">Rough estimate from usual patterns, not live data.</p></div>`;
+}
+function sheetHtml(k){
+  const x=A[k], c=tally(k), w=walkMin(k), b=BUSY[k], bu=BOOKURL[k], travel=x.cat==='travel', placey = x.map && x.map!=='Porto';
+  const acts=[];
+  if(bu) acts.push(`<a class="qa pri" href="${bu[0]}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ticket"/></svg>${esc(bu[1])}</a>`);
+  else if(x.bk) acts.push(`<a class="qa pri" href="${G(x.n+' Porto booking')}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ticket"/></svg>Find booking</a>`);
+  if(placey) acts.push(`<a class="qa" href="${DIR(x.map,w)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-nav"/></svg>Directions</a>`);
+  if(placey && !travel) acts.push(`<a class="qa" href="${M(x.map)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-star"/></svg>Google reviews</a>`, `<a class="qa" href="${TA(x.n)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-star"/></svg>Tripadvisor</a>`);
+  if(LL[k] && !travel) acts.push(`<a class="qa" href="#place-${k}"><svg aria-hidden="true"><use href="#i-map"/></svg>On our map</a>`);
+  const tiles=[['i-clock','Time',x.t||'Flexible'],['i-euro','Price',travel?(x.pt||'–'):priceTxt(x)],['i-ticket','Booking',BK[x.bk||0]],['i-umb','Weather',x.io?IO[x.io]:'Any']];
+  const days = D.filter(d=>d.slots.some(s=>s[2].includes(k)));
+  return `<div class="sh-photo">${photo(k)}</div><div class="sh-body">
+    <div class="sh-tags"><span class="tag cat">${esc(catName(x.cat))}</span>${x.x?`<span class="tag">${esc(x.x)}</span>`:''}${(x.warn||[]).map(v=>`<span class="tag warn">${esc(v)}</span>`).join('')}</div>
+    <h2>${esc(x.n)}</h2>
+    <div class="sh-sub">${travel?'':stars(x.st)}${w!==null?`<span class="walk"><svg aria-hidden="true"><use href="#i-walk"/></svg>${esc(walkTxt(k))}</span>`:''}</div>
+    ${acts.length?`<div class="qas">${acts.join('')}</div>`:''}
+    ${x.desc?`<p class="d">${esc(x.desc)}</p>`:''}
+    <div class="tiles">${tiles.map(([ic,a,v])=>`<div class="tile"><i><svg aria-hidden="true"><use href="#${ic}"/></svg></i><small>${a}</small><b>${esc(v)}</b></div>`).join('')}</div>
+    ${!travel&&x.pt&&x.p!==0?`<p class="where">Price: ${esc(x.pt)}</p>`:''}
+    ${x.addr?`<p class="where">${esc(x.addr)}</p>`:''}
+    ${b?crowdHtml(b):''}
+    ${x.do&&x.do.length?`<h4 class="sh-h">What to do there</h4><ul class="sh-l">${x.do.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`:''}
+    ${x.tips&&x.tips.length?`<h4 class="sh-h">Good to know</h4><ul class="sh-l">${x.tips.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`:''}
+    ${x.vs?`<p class="vs">${esc(x.vs)}</p>`:''}
+    ${days.length?`<h4 class="sh-h">In our plan</h4><div class="sh-days">${days.map(d=>`<a class="chip" href="#day-${d.id}">${d.dow} ${d.num} · ${esc(d.short)}</a>`).join('')}</div>`:''}
+    ${travel?'':`<div class="sh-vote"><div class="hd"><div><h3>Family vote</h3><p class="s">${SYNC==='shared'?'Shared with everyone':'Saved on this device for now'}</p></div>${famHtml(k,true)}</div>${gauge(c.y)}<ul class="who4">${FAM.map(([n,i,col])=>{const v=VOTES[n][k];return `<li><i class="av ${v||'nv'}" style="--c:${col}">${i}</i>${esc(n)}<b class="${v||''}">${v?VN[v]:'–'}</b></li>`;}).join('')}</ul>${S.me?`<p class="vlab" style="margin:12px 0 0">Your vote, ${esc(S.me)}</p>`:`<button type="button" class="chip" data-pick="1" style="margin-top:12px">Choose who you are to vote</button>`}${voteHtml(k)}</div>`}
+  </div>`;
+}
+function openSheet(k, fromRoute){
+  if(!A[k]) return;
+  const s=$('sheet'), card=s.querySelector('.sheet-card');
+  SHEET=k; $('sheetbody').innerHTML=sheetHtml(k); s.hidden=false; card.scrollTop=0; card.style.transform='';
+  requestAnimationFrame(()=>s.classList.add('on'));
+  document.documentElement.classList.add('noscroll');
+  if(!fromRoute){ history.pushState(null,'','#s-'+k); SHEET_PUSHED=true; }
+}
+function closeSheet(fromRoute){
+  if(!SHEET) return;
+  const s=$('sheet'); s.classList.remove('on'); SHEET=null;
+  if(!$('deck').hidden){} else document.documentElement.classList.remove('noscroll');
+  setTimeout(()=>{ if(!SHEET) s.hidden=true; },260);
+  if(!fromRoute && location.hash.startsWith('#s-')){ if(SHEET_PUSHED) history.back(); else history.replaceState(null,'','#'+S.view); }
+  SHEET_PUSHED=false;
+}
+(function(){ // drag the sheet down to close it (iPhone)
+  const card=document.querySelector('.sheet-card'); let y0=null, dy=0;
+  card.addEventListener('touchstart',e=>{ if(card.scrollTop>2){ y0=null; return; } y0=e.touches[0].clientY; dy=0; },{passive:true});
+  card.addEventListener('touchmove',e=>{ if(y0===null) return; dy=e.touches[0].clientY-y0; if(dy>0){ e.preventDefault(); card.style.transition='none'; card.style.transform=`translateY(${dy}px)`; } },{passive:false});
+  card.addEventListener('touchend',()=>{ if(y0===null) return; card.style.transition=''; if(dy>110) closeSheet(); else card.style.transform=''; y0=null; });
+})();
+
+/* ---------- quick vote deck ---------- */
+let DECK=[];
+function openDeck(){
+  if(!S.me){ openPicker(); return; }
+  DECK=IDEA_KEYS.filter(k=>!S.vote[k]).sort((a,b)=>(A[b].st||0)-(A[a].st||0));
+  $('deck').hidden=false; document.documentElement.classList.add('noscroll'); renderDeck();
+}
+function closeDeck(){ $('deck').hidden=true; if(!SHEET) document.documentElement.classList.remove('noscroll'); show(S.view,{refit:false}); }
+const deckCard = (k,cls) => { const x=A[k], w=walkMin(k); return `<div class="dk ${cls}" data-dk="${k}">${photo(k)}<div class="dtx"><span class="tag cat">${esc(catName(x.cat))}</span><h3>${esc(x.n)}</h3><p class="m">${esc([priceTxt(x), w!==null&&w<=35?w+' min walk':'', x.x||''].filter(Boolean).join(' · '))}</p>${x.desc?`<p class="d">${esc(x.desc)}</p>`:''}<div class="dfoot">${famHtml(k)}<button type="button" class="chip" data-open="${k}">Details</button></div></div><b class="stamp sy">YES</b><b class="stamp sn">NO</b><b class="stamp sm">MAYBE</b></div>`; };
+function renderDeck(){
+  const me=FAM.find(f=>f[0]===S.me);
+  $('deckcount').textContent = DECK.length ? `${DECK.length} left` : '';
+  $('deckwho').innerHTML = me ? `<i class="av y" style="--c:${me[2]}">${me[1]}</i>` : '';
+  const st=$('deckstage');
+  if(!DECK.length){ st.innerHTML=`<div class="dk done"><h2>All voted</h2><p>Thanks, ${esc(S.me)}. See what everyone picked in Our list.</p><a class="btn" href="#list" data-deckclose="1">Open Our list</a></div>`; return; }
+  st.innerHTML=(DECK[1]?deckCard(DECK[1],'dback'):'')+deckCard(DECK[0],'dtop');
+  dragCard(st.querySelector('.dk.dtop'));
+}
+function deckVote(v){
+  const el=$('deckstage').querySelector('.dk.dtop'); if(!el||!DECK.length) return;
+  const k=DECK.shift(); S.vote[k]=v; save(); pushVotes(); refreshFam(k);
+  el.classList.add('fly-'+v); setTimeout(renderDeck,230);
+}
+function dragCard(el){
+  if(!el) return; let x0=null,y0=0,dx=0,dy=0;
+  el.addEventListener('pointerdown',e=>{ if(e.target.closest('button')) return; x0=e.clientX; y0=e.clientY; dx=dy=0; el.setPointerCapture(e.pointerId); el.style.transition='none'; });
+  el.addEventListener('pointermove',e=>{ if(x0===null) return; dx=e.clientX-x0; dy=e.clientY-y0; el.style.transform=`translate(${dx}px,${dy}px) rotate(${dx/18}deg)`; el.style.setProperty('--y',Math.max(0,Math.min(1,dx/110))); el.style.setProperty('--n',Math.max(0,Math.min(1,-dx/110))); el.style.setProperty('--m',Math.max(0,Math.min(1,-dy/110))*(Math.abs(dx)<60?1:0)); });
+  const up=()=>{ if(x0===null) return; x0=null; el.style.transition=''; if(dx>110) deckVote('y'); else if(dx<-110) deckVote('n'); else if(dy<-110&&Math.abs(dx)<60) deckVote('m'); else { el.style.transform=''; el.style.setProperty('--y',0); el.style.setProperty('--n',0); el.style.setProperty('--m',0); } };
+  el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up);
+}
 
 /* ---------- views and routing ---------- */
 const VIEWS=['plan','explore','bookings','list','tips'];
@@ -964,6 +1294,11 @@ function show(v, opts={}){
 }
 function route(){
   const h = decodeURIComponent(location.hash.slice(1));
+  const sm = h.match(/^s-(\w+)$/);
+  if(sm && A[sm[1]]){ if(!document.querySelector('.view.on')) show(S.view); openSheet(sm[1],true); return; }
+  if(SHEET){ closeSheet(true); if(!h || h===S.view) return; }
+  if(!$('deck').hidden && h!=='list') return;
+  if(!$('deck').hidden){ $('deck').hidden=true; document.documentElement.classList.remove('noscroll'); }
   let m = h.match(/^day-(\d+)$/);
   if(m && D.some(d=>d.id===m[1])){ S.day=m[1]; show('plan'); scrollTo(0,0); return; }
   m = h.match(/^place-(\w+)$/);
@@ -973,15 +1308,23 @@ function route(){
 }
 
 /* ---------- events ---------- */
-$('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]'); if(b){S.day=b.dataset.d; history.replaceState(null,'','#day-'+S.day); show('plan');}});
+$('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]'); if(b){S.day=b.dataset.d; try{sessionStorage.setItem('dayPicked','1');}catch(err){} history.replaceState(null,'','#day-'+S.day); show('plan');}});
 $('days').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return; const i=D.findIndex(d=>d.id===S.day); S.day=D[(i+(e.key==='ArrowRight'?1:D.length-1))%D.length].id; show('plan'); $('tab-'+S.day).focus();});
-document.querySelector('main').addEventListener('click',e=>{
+document.addEventListener('click',e=>{
+  if(e.target.closest('.rail')||e.target.closest('#pickme')) return;
+  if(e.target.closest('[data-close]')){ closeSheet(); return; }
+  if(e.target.closest('[data-addidea]')){ if(!S.me){ openPicker(); return; } const f=$('ideaform'); f.hidden=!f.hidden; if(!f.hidden) f.querySelector('input').focus(); return; }
+  const di=e.target.closest('[data-delidea]'); if(di){ if(di.dataset.sure){ delIdea(di.dataset.delidea); } else { di.dataset.sure='1'; di.textContent='Tap again to delete'; setTimeout(()=>{ if(di.isConnected){ delete di.dataset.sure; di.textContent='Delete'; } },3000); } return; }
+  if(e.target.closest('[data-deckclose]')){ closeDeck(); return; }
+  if(e.target.closest('[data-deck]')){ openDeck(); return; }
+  const dv=e.target.closest('[data-dv]'); if(dv){ deckVote(dv.dataset.dv); return; }
+  const op=e.target.closest('[data-open]'); if(op){ const k=op.dataset.open; if(S.view==='explore'&&LL[k]){ S.sel=k; save(); markResult(); drawExploreMap(false); } openSheet(k); return; }
   const o=e.target.closest('[data-o]'); if(o){S.pick[o.dataset.s]=o.dataset.o; save(); renderPlan(false); return;}
   if(e.target.closest('[data-pick]')){ openPicker(); return; }
   const v=e.target.closest('[data-v]'); if(v){ if(!S.me){ openPicker(); return; } const k=v.dataset.k; if(S.vote[k]===v.dataset.v) delete S.vote[k]; else S.vote[k]=v.dataset.v; save(); pushVotes();
     document.querySelectorAll(`[data-k="${k}"]`).forEach(b=>b.setAttribute('aria-pressed',S.vote[k]===b.dataset.v));
-    refreshFam(k); if(S.view==='explore'&&S.sel===k) renderDetail(); if(S.view==='list') renderList(); return;}
-  const r=e.target.closest('[data-sel]'); if(r){S.sel=r.dataset.sel; save(); renderDetail(); drawExploreMap(false); markResult(); if(MAPS.explore&&LL[S.sel]) centreOn(MAPS.explore,S.sel); $('mw-explore').scrollIntoView({block:'start'}); return;}
+    refreshFam(k); if(SHEET===k){ const sc=document.querySelector('.sheet-card').scrollTop; $('sheetbody').innerHTML=sheetHtml(k); document.querySelector('.sheet-card').scrollTop=sc; } if(S.view==='list') renderList(); return;}
+  const r=e.target.closest('[data-sel]'); if(r){S.sel=r.dataset.sel; save(); renderDetail(); drawExploreMap(false); markResult(); if(MAPS.explore&&LL[S.sel]) centreOn(MAPS.explore,S.sel); openSheet(S.sel); return;}
   if(e.target.id==='clearf'){ S.f={cat:'all',day:'all',bk:'all',wx:'all',v:'all'}; Q=''; $('q').value=''; save(); renderExplore(true); return; }
   if(e.target.id==='copy'){ const txt=listText(); const done=()=>{$('copied').textContent='Copied: paste it in the family chat.';};
     try{ navigator.clipboard.writeText(txt).then(done,()=>fallback(txt)); }catch(err){ fallback(txt); } }
@@ -998,11 +1341,18 @@ addEventListener('hashchange',route);
 function snap(){ try{ window.claude?.hot?.snapshot?.(()=>S); }catch(e){} }
 $('wxtop').innerHTML = `<svg aria-hidden="true"><use href="#i-sun"/></svg>Dry all week · sunny 25th and 26th`;
 hero();
+document.addEventListener('submit',e=>{ if(e.target.id!=='ideaform') return; e.preventDefault(); if(!S.me){ openPicker(); return; } const f=e.target, ti=f.t.value.trim(); if(!ti) return; addIdea(ti, f.note.value.trim()); f.reset(); f.hidden=true; });
+addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(SHEET) closeSheet(); else if(!$('deck').hidden) closeDeck(); } });
+if(matchMedia('(hover:hover)').matches){
+  document.addEventListener('mouseover',e=>{ const c=e.target.closest('[data-hk]'); if(c) hoverPin(c.dataset.hm,c.dataset.hk); });
+  document.addEventListener('mouseout',e=>{ const c=e.target.closest('[data-hk]'); if(c && !c.contains(e.relatedTarget)) hoverPin(c.dataset.hm,null); });
+}
+{ const sub=document.querySelector('.hero .sub'); if(sub){ if(daysToGo>1) sub.textContent += ` · ${daysToGo} days to go`; else if(daysToGo===1) sub.textContent += ' · we fly tomorrow'; } }
 $('who').addEventListener('click',openPicker);
 $('pickme').addEventListener('click',e=>{ const b=e.target.closest('[data-me]'); if(b){ if(b.dataset.me) setMe(b.dataset.me); else $('pickme').hidden=true; } else if(e.target.id==='pickme'&&S.me) $('pickme').hidden=true; });
 setSync();
-if(FB){ pullVotes(); setInterval(()=>{ if(document.visibilityState==='visible') pullVotes(); },20000); addEventListener('focus',pullVotes); }
-const start = data => { if(data && data.vote) S = {...S,...data,f:{...S.f,...(data.f||{})}}; if(S.me&&VOTES[S.me]){ Object.assign(VOTES[S.me],S.vote); S.vote=VOTES[S.me]; } if(S.view==='ideas') S.view='explore'; route(); setSync(); if(!S.me) openPicker(); };
+if(FB){ pullVotes(); pullIdeas(); setInterval(()=>{ if(document.visibilityState==='visible'){ pullVotes(); pullIdeas(); } },20000); addEventListener('focus',()=>{ pullVotes(); pullIdeas(); }); }
+const start = data => { if(data && data.vote) S = {...S,...data,f:{...S.f,...(data.f||{})}}; try{ if(TODAYID && !sessionStorage.getItem('dayPicked')) S.day=TODAYID; }catch(e){} if(S.me&&VOTES[S.me]){ Object.assign(VOTES[S.me],S.vote); S.vote=VOTES[S.me]; } if(S.view==='ideas') S.view='explore'; route(); setSync(); if(!S.me) openPicker(); };
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 
 addEventListener('claude:export',e=>e.detail.setRows('#results',IDEA_KEYS.map(k=>({Idea:A[k].n,Category:catName(A[k].cat),'Our pick':A[k].st?A[k].st+'/5':'',...Object.fromEntries(FAM.map(([n])=>[n,{y:'Yes',m:'Maybe',n:'No'}[VOTES[n][k]]||''])),Price:A[k].pt||'',Booking:BK[A[k].bk||0],'Rain-proof':A[k].io==='in'?'Yes':'',Christmas:A[k].x||'',Address:A[k].addr||'',Description:A[k].desc||'',Tips:(A[k].tips||[]).join(' ')}))));
