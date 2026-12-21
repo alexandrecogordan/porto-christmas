@@ -635,14 +635,15 @@ async function pullVotes(){
   if(!FB) return;
   try{
     const r=await fetch(FSURL('')); if(!r.ok) throw new Error(r.status);
-    const d=await r.json(); const changed=[];
+    const d=await r.json(); const changed=[]; const seen=new Set();
     (d.documents||[]).forEach(doc=>{
       const n=decodeURIComponent(doc.name.split('/').pop()); if(!VOTES[n]) return;
       const f=(doc.fields&&doc.fields.v&&doc.fields.v.mapValue&&doc.fields.v.mapValue.fields)||{}; const o={}; for(const k in f) if(f[k].stringValue) o[k]=f[k].stringValue;
-      if(n===S.me){ let add=false; for(const k in o) if(!(k in S.vote)){ S.vote[k]=o[k]; add=true; changed.push(k); } if(add) save(); return; }
+      if(n===S.me){ seen.add(n); let add=false; for(const k in o) if(!(k in S.vote)){ S.vote[k]=o[k]; add=true; changed.push(k); } if(add) save(); return; }
       const before=VOTES[n]; for(const k of new Set(Object.keys(before).concat(Object.keys(o)))) if(before[k]!==o[k]) changed.push(k);
-      VOTES[n]=o;
+      VOTES[n]=o; seen.add(n);
     });
+    FAM.forEach(([n])=>{ if(n!==S.me && !seen.has(n) && Object.keys(VOTES[n]).length){ changed.push(...Object.keys(VOTES[n])); VOTES[n]={}; } });
     SYNC='shared'; cacheVotes(); setSync();
     if(changed.length) onVotesChanged([...new Set(changed)]);
   }catch(e){ SYNC='offline'; setSync(); }
