@@ -623,7 +623,7 @@ const VN = {y:'yes',m:'maybe',n:'no'};
 let VOTES = {}; FAM.forEach(([n])=>VOTES[n]={});
 const VKEY='porto-votes-all';
 try{ const c=JSON.parse(localStorage.getItem(VKEY)||'null'); if(c) FAM.forEach(([n])=>{ if(c[n]) VOTES[n]=c[n]; }); }catch(e){}
-const FB = /*FB*/null;
+const FB = {projectId:"feuille-de-route-a3c47",apiKey:"AIzaSyBS7MbwWsacPJPjbXktQjG9ZO-2RhAVoJw"};
 let SYNC = FB ? 'connecting' : 'local';
 const FSURL = p => `https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/porto-votes${p||''}?key=${FB.apiKey}`;
 const cacheVotes = () => { try{ localStorage.setItem(VKEY, JSON.stringify(VOTES)); }catch(e){} };
