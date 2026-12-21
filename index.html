@@ -233,6 +233,48 @@ textarea.copy{width:100%;height:180px;margin-top:10px;border:1px solid var(--lin
 .tipgrid ul{margin:0;padding:8px 20px 18px 38px;font-size:14.5px;color:#3d433f}
 .tipgrid li{margin:6px 0}
 
+/* family voting */
+.av{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-size:9.5px;font-weight:600;font-style:normal;border:2px solid #fff;background:#EEF1EF;color:#A5ACA8;flex:none}
+.fam{display:inline-flex;align-items:center}
+.fam .av{margin-left:-6px}.fam .av:first-child{margin-left:0}
+.fam.big .av{width:30px;height:30px;font-size:11px}
+.av.y{background:var(--c);color:#fff}
+.av.m{background:#fff;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}
+.av.n{background:#F4F5F4;color:#C3C8C5;text-decoration:line-through}
+.av.nv{background:#F1F3F2;color:#B9BFBB;border-style:dashed;border-color:#D6DBD8}
+.vrow{display:flex;align-items:center;gap:10px;margin-top:12px}
+.vrow+.vote{margin-top:8px}
+.vlab{font-size:12.5px;color:var(--faint)}
+.who{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 12px 6px 7px;font-size:13.5px;cursor:pointer;white-space:nowrap;margin-left:auto}
+.who b{font-weight:600}
+.who+.wxchip{margin-left:0}
+.sync{width:8px;height:8px;border-radius:50%;background:#C9D0CC;display:inline-block}
+.sync.shared{background:#3E8F6E}.sync.connecting{background:var(--accent)}
+.pickme{position:fixed;inset:0;z-index:100;background:rgba(20,25,22,.35);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}
+.pickme[hidden]{display:none}
+.pk{max-width:440px;width:100%;padding:26px 24px 22px;text-align:center}
+.pk h2{font-size:26px}
+.pk p{color:var(--soft);font-size:14.5px;margin:6px 0 18px}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.people button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;border:1px solid var(--line);border-radius:18px;background:#fff;cursor:pointer;font-size:15px}
+.people button:hover{border-color:var(--ink)}
+.people button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.people .av{width:48px;height:48px;font-size:16px;border:0}
+.who4{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:13.5px}
+.who4 li{display:flex;align-items:center;gap:7px}
+.who4 .av{width:22px;height:22px;font-size:8.5px;border:0}
+.who4 b{margin-left:auto;font-weight:500;color:var(--faint)}
+.who4 b.y{color:var(--ink)}.who4 b.m{color:#B87708}
+.gcard .hd .fam{margin-top:4px}
+.fam-l li{display:flex;align-items:center;gap:10px}
+.fam-l li a{flex:1}
+.fam-l li .e{font-size:12.5px;min-width:56px;text-align:right}
+.prog{display:flex;align-items:center;gap:10px}
+.prog .bar{flex:1;height:6px;border-radius:6px;background:var(--soft-card);overflow:hidden}
+.prog .bar span{display:block;height:100%;background:var(--ink);border-radius:6px}
+.prog .e{font-size:12.5px}
+.maplegend .attr a{color:inherit}
+.mapwrap.real .base{display:none}
 @media (max-width:1100px){.detail{grid-template-columns:1fr 1fr}.detail .dcard{grid-column:1/-1}}
 @media (max-width:900px){
   .plangrid{grid-template-columns:1fr}
@@ -249,6 +291,8 @@ textarea.copy{width:100%;height:180px;margin-top:10px;border:1px solid var(--lin
   .main{padding:12px 14px 84px}
   .top{position:static;padding:4px 0 12px;gap:10px}
   .wxchip{display:none}
+  .who{order:2;padding:5px 10px 5px 6px;font-size:12.5px}
+  .who span{display:none}
   .search{order:3;flex-basis:100%;max-width:none}
   footer{padding:18px 0 20px}
   .days{grid-template-columns:repeat(5,112px);margin:0 -14px 16px;padding:2px 14px 8px}
@@ -303,6 +347,7 @@ textarea.copy{width:100%;height:180px;margin-top:10px;border:1px solid var(--lin
   </defs>
 </svg>
 
+<div class="pickme" id="pickme" hidden><div class="pk panel" role="dialog" aria-modal="true" aria-label="Who is voting?"></div></div>
 <div class="app">
   <nav class="rail" aria-label="Sections">
         <a class="logo" href="#plan" data-tab="plan" aria-label="Porto at Christmas, home">P</a>
@@ -317,7 +362,7 @@ textarea.copy{width:100%;height:180px;margin-top:10px;border:1px solid var(--lin
     <header class="top">
       <div class="brand"><b>PORTO</b><i>at Christmas</i></div>
       <label class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><span class="sr">Search places</span><input id="q" type="search" placeholder="Search places, food, churches…" autocomplete="off"></label>
-      <div class="wxchip" id="wxtop"></div>
+      <button type="button" class="who" id="who" data-pick="1"></button><div class="wxchip" id="wxtop"></div>
     </header>
 
     <main>
@@ -366,7 +411,7 @@ textarea.copy{width:100%;height:180px;margin-top:10px;border:1px solid var(--lin
 
     <footer>
       <p>Prices, hours and Christmas openings were checked online on 21 December 2026; confirm the day before. Pins on the map are approximate: use the Maps links for directions. Day-trip prices are rough train fares per person.</p>
-      <p>Photos from Wikimedia Commons, credited on each photo under their Creative Commons licences. Votes and ticks are saved on this device only: use "Copy our list" to share them.</p>
+      <p>Photos from Wikimedia Commons, credited on each photo under their Creative Commons licences. Pick your name to vote: everyone's votes show side by side. Booking ticks stay on each phone. Map data © OpenStreetMap contributors, map style © CARTO.</p>
     </footer>
   </div>
 </div>
@@ -394,9 +439,9 @@ const A = {
   flightOut:{cat:'travel',n:'Flight to Porto',a:'plane',t:'Dep 06:25, lands about 08:30',p:0,pt:'Booked',addr:'Manchester Airport, Terminal 3',map:'Manchester Airport Terminal 3',tags:['Booked'],tips:['Ryanair FR1175. The parking at APM, Moss Lane, Wilmslow starts at 02:00: leave the keys and take the shuttle.','Check in online and download all four boarding passes the night before.']},
   metroIn:{cat:'travel',n:'Metro into town',a:'metro',t:'About 30 min',p:2.9,pt:'€2.30 + €0.60 card',addr:'Aeroporto metro station, inside the terminal',map:'Aeroporto metro station Porto',tags:['Line E, purple'],tips:['Ride to Trindade, the main interchange.','Each person needs a ticket: Z4 Andante from the machines, or tap your own contactless bank card.']},
   bags:{cat:'travel',n:'Drop the bags',a:'bag',t:'15 min',p:0,pt:'Bounce: booked',addr:'Bounce, Porto Gift Point, or ask the host about an early drop',map:'Porto Gift Point Porto',warn:['Bounce booking was for 1 bag'],tips:['The flat probably isn\'t ready until the afternoon.','Add the other three bags in the Bounce app, or message the host.']},
-  checkIn:{cat:'travel',n:'Check in and rest',a:'home',t:'Afternoon',p:0,pt:'Booked',addr:'White Lotus (Airbnb). Address: see the booking',map:'Porto',tags:['Early start, so rest'],tips:['Check the kitchen has pans and plates for four for Christmas Eve.']},
-  rest:{cat:'travel',n:'Rest at the flat',a:'home',t:'Mid-afternoon',p:0,pt:'Free',addr:'White Lotus',map:'Porto',tags:['Shops close about 18:00'],tips:['Last chance to buy anything before the shops close around 18:00.']},
-  checkout:{cat:'travel',n:'Check out and leave the bags',a:'bag',t:'Morning',p:0,pt:'Free',addr:'White Lotus',map:'Porto',tags:['Confirm time with host'],tips:['Ask the host if bags can stay until the afternoon, or use Bounce again.']},
+  checkIn:{cat:'travel',n:'Check in and rest',a:'home',t:'Afternoon',p:0,pt:'Booked',addr:'White Lotus (Airbnb), Rua de Trás 31, 4050-615 Porto',map:'Rua de Trás 31, 4050-615 Porto',tags:['Early start, so rest'],tips:['Check the kitchen has pans and plates for four for Christmas Eve.']},
+  rest:{cat:'travel',n:'Rest at the flat',a:'home',t:'Mid-afternoon',p:0,pt:'Free',addr:'Rua de Trás 31',map:'Rua de Trás 31, 4050-615 Porto',tags:['Shops close about 18:00'],tips:['Last chance to buy anything before the shops close around 18:00.']},
+  checkout:{cat:'travel',n:'Check out and leave the bags',a:'bag',t:'Morning',p:0,pt:'Free',addr:'Rua de Trás 31',map:'Rua de Trás 31, 4050-615 Porto',tags:['Confirm time with host'],tips:['Ask the host if bags can stay until the afternoon, or use Bounce again.']},
   airport:{cat:'travel',n:'Metro to the airport',a:'metro',t:'Leave by 15:00',p:2.9,pt:'€2.30 + card',addr:'Trindade metro, line E to Aeroporto',map:'Trindade metro station Porto',tags:['Flight 18:05'],tips:['About 30 minutes; aim to arrive two hours before the flight.']},
   flightBack:{cat:'travel',n:'Flight home',a:'plane',t:'Dep 18:05, lands 20:35',p:0,pt:'Booked',addr:'Porto Airport',map:'Porto Airport',tags:['Parking ends 22:00'],tips:['Ryanair FR1174. The Manchester parking runs until 22:00, so a long delay would push past it.']},
   shop:{cat:'xmas',n:'Supermarket shop for Christmas',a:'cart',t:'45 min',p:15,pt:'About €60 for four (rough guess)',addr:'Nearest Pingo Doce or Continente to the flat',map:'Pingo Doce Porto',tags:['Do it on the 23rd'],io:'in',tips:['Supermarkets close around 18:00 on the 24th and are shut on the 25th.','Bacalhau: buy it already soaked (demolhado) from the freezer section.','Also potatoes, cabbage (couve), eggs, garlic, olive oil, bread, port, wine, and breakfast and lunch for the 25th.']},
@@ -517,7 +562,7 @@ const BOOK = [
   ['bk-dinner','Dinner on the 23rd','Ring Nova Era or book Capela Incomum for a table for four.','capela'],
   ['bk-taylors','Taylor\'s on Christmas Day','Buy tickets ahead so you\'re not queueing.','taylors'],
   ['bk-bags','Bounce: add three more bags','The booking covers one bag.','bags'],
-  ['bk-addr','Flat address and check-in time','Copy them from the Airbnb booking.','checkIn'],
+  ['bk-addr','Check-in time and key handover','From the Airbnb messages. The flat is at Rua de Trás 31, by Clérigos.','checkIn'],
   ['bk-mass','Christmas Day Mass, Sé, 11:00','No booking: arrive by 10:30.','se']
 ];
 
@@ -540,8 +585,16 @@ const LL = {saoBento:[41.1456,-8.6106],aliados:[41.1488,-8.6110],sweaters:[41.14
 const B = {w:-8.634,e:-8.594,n:41.161,s:41.131};
 const KX = 27778, KY = 37037, MW = (B.e-B.w)*KX, MH = (B.n-B.s)*KY;
 const px = (lat,lon) => [(lon-B.w)*KX,(B.n-lat)*KY];
-const pos = k => { const l = LL[k]; if(!l) return null; let [x,y] = px(l[0],l[1]); const off = x<30||x>MW-30||y<30||y>MH-30; x=Math.max(46,Math.min(MW-46,x)); y=Math.max(60,Math.min(MH-46,y)); return {x,y,off,label:l[2]}; };
+const ZR=16, WORLD=256*2**ZR;
+const mxx = lon => (lon+180)/360*WORLD;
+const myy = lat => { const s=Math.sin(lat*Math.PI/180); return (0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*WORLD; };
+const OX = mxx(B.w), OY = myy(B.n);
+const mp = (lat,lon) => [mxx(lon)-OX, myy(lat)-OY];
+const MMW = mxx(B.e)-OX, MMH = myy(B.s)-OY;
+const BSX = (WORLD/360)/KX, BSY = (WORLD/360)/Math.cos(41.146*Math.PI/180)/KY;
+const pos = k => { const l = k==='home' ? HOME : LL[k]; if(!l) return null; let [x,y] = mp(l[0],l[1]); const off = x<50||x>MMW-50||y<50||y>MMH-50; x=Math.max(80,Math.min(MMW-80,x)); y=Math.max(100,Math.min(MMH-80,y)); return {x,y,off,label:l[2]}; };
 
+const HOME = [41.1454,-8.6140];
 const COL = {sights:'#1E4FA0',churches:'#7B2340',views:'#2C7A74',markets:'#E3A93B',shows:'#C8553D',exp:'#5B86C5',walks:'#5E8C3A',food:'#D9772B',xmas:'#B3303A',trips:'#3B3F8F',home:'#8A6A4F',travel:'#6B5444'};
 
 /* ---------- helpers ---------- */
@@ -563,6 +616,66 @@ const priceTxt = x => x.p===null||x.p===undefined ? 'Check' : x.p===0 ? 'Free' :
 const DAYOF = {};
 D.forEach(d=>d.slots.forEach(([when,label,opts])=>opts.forEach(o=>{(DAYOF[o]=DAYOF[o]||[]).push(`${d.dow} ${d.num}, ${label.toLowerCase()||when}`);})));
 
+/* ---------- family ---------- */
+const FAM = [['Alex','A','#3B6FD4'],['Marie-Eva','ME','#D14F86'],['Papa','P','#2E8B6A'],['Maman','M','#8A5CD1']];
+const VN = {y:'yes',m:'maybe',n:'no'};
+let VOTES = {}; FAM.forEach(([n])=>VOTES[n]={});
+const VKEY='porto-votes-all';
+try{ const c=JSON.parse(localStorage.getItem(VKEY)||'null'); if(c) FAM.forEach(([n])=>{ if(c[n]) VOTES[n]=c[n]; }); }catch(e){}
+const FB = /*FB*/null;
+let SYNC = FB ? 'connecting' : 'local';
+const FSURL = p => `https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/porto-votes${p||''}?key=${FB.apiKey}`;
+const cacheVotes = () => { try{ localStorage.setItem(VKEY, JSON.stringify(VOTES)); }catch(e){} };
+const tally = k => { const c={y:0,m:0,n:0}; FAM.forEach(([n])=>{ const v=VOTES[n][k]; if(v) c[v]++; }); return c; };
+const score = k => { const c=tally(k); return c.y*2+c.m-c.n; };
+const famHtml = (k,big) => `<span class="fam${big?' big':''}" data-fk="${k}">${FAM.map(([n,i,c])=>{const v=VOTES[n][k]; return `<i class="av ${v||'nv'}" style="--c:${c}" title="${n}: ${v?VN[v]:'not voted yet'}">${i}</i>`;}).join('')}</span>`;
+function refreshFam(k){ document.querySelectorAll(`[data-fk="${k}"]`).forEach(e=>{ e.outerHTML = famHtml(k, e.classList.contains('big')); }); }
+async function pullVotes(){
+  if(!FB) return;
+  try{
+    const r=await fetch(FSURL('')); if(!r.ok) throw new Error(r.status);
+    const d=await r.json(); const changed=[];
+    (d.documents||[]).forEach(doc=>{
+      const n=decodeURIComponent(doc.name.split('/').pop()); if(!VOTES[n]) return;
+      const f=(doc.fields&&doc.fields.v&&doc.fields.v.mapValue&&doc.fields.v.mapValue.fields)||{}; const o={}; for(const k in f) if(f[k].stringValue) o[k]=f[k].stringValue;
+      if(n===S.me){ let add=false; for(const k in o) if(!(k in S.vote)){ S.vote[k]=o[k]; add=true; changed.push(k); } if(add) save(); return; }
+      const before=VOTES[n]; for(const k of new Set(Object.keys(before).concat(Object.keys(o)))) if(before[k]!==o[k]) changed.push(k);
+      VOTES[n]=o;
+    });
+    SYNC='shared'; cacheVotes(); setSync();
+    if(changed.length) onVotesChanged([...new Set(changed)]);
+  }catch(e){ SYNC='offline'; setSync(); }
+}
+let pushT;
+function pushVotes(){
+  cacheVotes(); if(!FB||!S.me) return;
+  clearTimeout(pushT); pushT=setTimeout(async()=>{
+    const fields={}; for(const k in S.vote) if(S.vote[k]) fields[k]={stringValue:S.vote[k]};
+    try{ const r=await fetch(FSURL('/'+encodeURIComponent(S.me)),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{v:{mapValue:{fields}},at:{timestampValue:new Date().toISOString()}}})}); if(!r.ok) throw new Error(r.status); SYNC='shared'; }
+    catch(e){ SYNC='offline'; }
+    setSync();
+  },500);
+}
+function onVotesChanged(ks){
+  ks.forEach(refreshFam);
+  if(S.view==='explore'&&ks.includes(S.sel)) renderDetail();
+  if(S.view==='list') renderList();
+}
+function setSync(){
+  const el=$('who'); if(!el) return;
+  const me=FAM.find(f=>f[0]===S.me);
+  el.innerHTML = me ? `<i class="av y" style="--c:${me[2]}">${me[1]}</i><span>Voting as <b>${esc(me[0])}</b></span><em class="sync ${SYNC}" title="${SYNC==='shared'?'Votes are shared with the family':SYNC==='connecting'?'Connecting':'Votes are saved on this device only for now'}"></em>` : `<span>Who are you?</span>`;
+}
+function setMe(n){
+  S.me=n; const mine=VOTES[n]; for(const k in S.vote) if(S.vote[k]&&!(k in mine)) mine[k]=S.vote[k];
+  S.vote=mine; save(); cacheVotes(); pushVotes(); setSync(); $('pickme').hidden=true;
+  show(S.view,{refit:false}); pullVotes();
+}
+function openPicker(){
+  $('pickme').hidden=false;
+  $('pickme').querySelector('.pk').innerHTML = `<h2>Who's voting?</h2><p>Pick your name. Your yes, maybe and no votes will show next to everyone else's.</p><div class="people">${FAM.map(([n,i,c])=>`<button type="button" data-me="${n}" aria-pressed="${S.me===n}"><i class="av y" style="--c:${c}">${i}</i>${esc(n)}</button>`).join('')}</div>${S.me?'<button type="button" class="chip" data-me="">Cancel</button>':''}`;
+}
+
 /* ---------- state ---------- */
 const KEY = 'porto-xmas-v2';
 let S = {view:'plan',day:'22',pick:{},vote:{},done:{},f:{cat:'all',day:'all',bk:'all',wx:'all',v:'all'},sel:'ribeira'};
@@ -571,6 +684,7 @@ if(S.view==='ideas') S.view='explore';
 if(!A[S.sel]) S.sel='ribeira';
 let Q = '';
 const save = () => { try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} snap(); };
+if(S.me && VOTES[S.me]){ const mine=VOTES[S.me]; for(const k in S.vote) if(S.vote[k]) mine[k]=S.vote[k]; S.vote=mine; }
 
 /* ---------- hero illustration ---------- */
 function hero(){ const c=PH.portoDay; if(c) $('herocredit').innerHTML=`Photo: <a href="${esc(c.page)}" target="_blank" rel="noopener">${esc(c.artist)}</a>, ${esc(c.lic)}`; }
@@ -608,26 +722,27 @@ const MAPS = {};
 const CENTRE = ['ribeira','lello','se','morro','cordoaria','bolhao','santoAntonio'];
 function pinSvg(k, n, selected){
   const p = pos(k); if(!p||p.off) return ''; const x = A[k];
-  const voted = S.vote[k]==='y';
+  const voted = tally(k).y>=2;
   const core = n ? `<circle r="14" fill="#141414" stroke="#fff" stroke-width="2.5"/><text y="5" text-anchor="middle" class="pnum">${n}</text>`
     : selected ? `<circle class="halo" r="26" fill="#F0A21B" fill-opacity=".28"/><circle r="11" fill="#F0A21B"/><circle r="5" fill="#141414"/>`
     : `<circle class="halo" r="19" fill="#F0A21B" fill-opacity="${voted?'.45':'.22'}"/><circle r="7" fill="${voted?'#141414':'#F0A21B'}" stroke="#fff" stroke-width="2"/>`;
   return `<g class="pin" data-pin="${k}" tabindex="0" role="button" aria-label="${esc(x.n)}" data-x="${p.x}" data-y="${p.y}" transform="translate(${p.x} ${p.y})">${core}${p.off&&p.label?`<text y="34" text-anchor="middle" class="poff">${esc(p.label)}</text>`:''}</g>`;
 }
+function homeSvg(){ const p=pos('home'); return `<g class="pin home" data-pin="home" tabindex="0" role="button" aria-label="Our flat, Rua de Trás 31" data-x="${p.x}" data-y="${p.y}" transform="translate(${p.x} ${p.y})"><rect x="-17" y="-17" width="34" height="34" rx="10" fill="#141414" stroke="#fff" stroke-width="2.5"/><path d="M-8 1 L0 -7 L8 1 M-5.5 -1 V8 H5.5 V-1" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(24 0)"><rect x="0" y="-12" width="74" height="24" rx="8" fill="#fff" stroke="#E3E8E5"/><text x="37" y="4.5" text-anchor="middle" class="hlab">Our flat</text></g></g>`; }
 function drawMap(id, keys, opts={}){
   const wrap = $('mw-'+id);
   let m = MAPS[id];
   if(!m){
-    wrap.innerHTML = `<svg class="map" viewBox="0 0 ${MW} ${MH}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Illustrated map of central Porto"><style>.mlab{font:500 19px Outfit,sans-serif;fill:#8E9691;letter-spacing:2px;text-transform:uppercase}.mlab.s{font-size:15px;letter-spacing:1px}.mriver{font:italic 300 30px Outfit,sans-serif;fill:#7FA9B5}.pnum{font:500 14px Outfit,sans-serif;fill:#fff}.poff{font:500 14px Outfit,sans-serif;fill:#6F7672;paint-order:stroke;stroke:#EEF1EE;stroke-width:5px}</style><g class="base">${baseMap().replaceAll('blk','blk'+id)}</g><path class="route" fill="none" stroke="#141414" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/><g class="pins"></g></svg><div class="frame"></div><div class="zoom"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="fit" aria-label="Fit all pins" style="font-size:13px">fit</button></div><div class="maplegend">Pins are approximate</div><div class="chips" hidden></div><div class="offnote"></div>`;
+    wrap.innerHTML = `<svg class="map" viewBox="0 0 ${MMW} ${MMH}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Illustrated map of central Porto"><style>.mlab{font:500 19px Outfit,sans-serif;fill:#8E9691;letter-spacing:2px;text-transform:uppercase}.mlab.s{font-size:15px;letter-spacing:1px}.mriver{font:italic 300 30px Outfit,sans-serif;fill:#7FA9B5}.pnum{font:500 14px Outfit,sans-serif;fill:#fff}.poff{font:500 14px Outfit,sans-serif;fill:#6F7672;paint-order:stroke;stroke:#EEF1EE;stroke-width:5px}.hlab{font:500 13px Outfit,sans-serif;fill:#141414}</style><g class="base" transform="scale(${BSX} ${BSY})">${baseMap().replaceAll('blk','blk'+id)}</g><g class="tiles"><g class="old"></g><g class="cur"></g></g><path class="route" fill="none" stroke="#141414" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/><g class="pins"></g></svg><div class="frame"></div><div class="zoom"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="fit" aria-label="Fit all pins" style="font-size:13px">fit</button></div><div class="maplegend">Pins are approximate<span class="attr" hidden> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a></span></div><div class="chips" hidden></div><div class="offnote"></div>`;
     m = MAPS[id] = {id, wrap, svg: wrap.querySelector('svg'), vb:null, keys:[], sel:null};
     attachPanZoom(m);
   }
   m.keys = keys; m.sel = opts.sel||null; m.numbered = !!opts.numbered;
   const order = keys.filter(k=>k!==m.sel).concat(m.sel&&keys.includes(m.sel)?[m.sel]:[]);
-  m.svg.querySelector('.pins').innerHTML = order.map(k=>pinSvg(k, opts.numbered?opts.numbered[k]:0, k===m.sel)).join('');
+  m.svg.querySelector('.pins').innerHTML = order.map(k=>pinSvg(k, opts.numbered?opts.numbered[k]:0, k===m.sel)).join('') + homeSvg();
   const r = m.svg.querySelector('.route');
   if(opts.route && opts.route.length>1){ r.setAttribute('d','M'+opts.route.map(k=>{const p=pos(k);return p.x.toFixed(0)+' '+p.y.toFixed(0);}).join(' L')); } else r.setAttribute('d','');
-  if(!m.vb || opts.refit) fit(m, opts.fitKeys||(keys.length>12?CENTRE:keys));
+  if(!m.vb || opts.refit) fit(m, opts.fitKeys||(keys.length>12?CENTRE:keys.concat(['home'])));
   applyVB(m);
   const on = m.wrap.querySelector('.offnote');
   if(opts.offnote){ on.textContent = opts.offnote; on.classList.add('on'); } else on.classList.remove('on');
@@ -635,10 +750,10 @@ function drawMap(id, keys, opts={}){
 function fit(m, keys){
   const ps = keys.map(pos).filter(Boolean).filter(p=>!p.off);
   const r = m.wrap.getBoundingClientRect(); const asp = (r.height||400)/(r.width||600);
-  let x0=MW*.25,x1=MW*.8,y0=MH*.25,y1=MH*.75;
+  let x0=MMW*.25,x1=MMW*.8,y0=MMH*.25,y1=MMH*.75;
   if(ps.length){ x0=Math.min(...ps.map(p=>p.x)); x1=Math.max(...ps.map(p=>p.x)); y0=Math.min(...ps.map(p=>p.y)); y1=Math.max(...ps.map(p=>p.y)); }
-  const pad=90; x0-=pad; x1+=pad; y0-=pad+40; y1+=pad;
-  let w=Math.max(x1-x0,820), h=Math.max(y1-y0,820*asp);
+  const pad=150; x0-=pad; x1+=pad; y0-=pad+70; y1+=pad;
+  let w=Math.max(x1-x0,1300), h=Math.max(y1-y0,1300*asp);
   if(h/w>asp) w=h/asp; else h=w*asp;
   const cx=(x0+x1)/2, cy=(y0+y1)/2;
   m.vb={x:cx-w/2,y:cy-h/2,w,h};
@@ -648,7 +763,32 @@ function applyVB(m){
   const r = m.svg.getBoundingClientRect(); const k = r.width ? v.w/r.width : 1; m.k=k;
   m.svg.querySelectorAll('.pin').forEach(g=>{ const s = k; g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${s.toFixed(3)})`); });
   m.svg.querySelectorAll('.mlab,.mriver').forEach(t=>t.style.fontSize='');
-  placeChips(m);
+  placeChips(m); queueTiles(m);
+}
+let TILES_OK = null;
+const TURL = (z,x,y) => `https://${'abcd'[(x+y)%4]}.basemaps.cartocdn.com/rastertiles/voyager/${z}/${x}/${y}@2x.png`;
+function queueTiles(m){ if(m.tq) return; m.tq=requestAnimationFrame(()=>{ m.tq=0; updateTiles(m); }); }
+function updateTiles(m){
+  if(TILES_OK===false) return;
+  const v=m.vb, k=m.k||1;
+  const z=Math.max(12,Math.min(19,Math.round(ZR-Math.log2(Math.max(k,0.01)))));
+  const T=256*2**(ZR-z);
+  const x0=Math.floor((v.x+OX)/T), x1=Math.floor((v.x+v.w+OX)/T), y0=Math.floor((v.y+OY)/T), y1=Math.floor((v.y+v.h+OY)/T);
+  if((x1-x0+1)*(y1-y0+1)>120) return;
+  const cur=m.svg.querySelector('.tiles .cur'), old=m.svg.querySelector('.tiles .old');
+  if(m.tz!==z){ old.innerHTML=''; while(cur.firstChild) old.appendChild(cur.firstChild); m.tz=z; clearTimeout(m.tclr); m.tclr=setTimeout(()=>{old.innerHTML='';},1500); }
+  const want=new Set();
+  for(let tx=x0;tx<=x1;tx++) for(let ty=y0;ty<=y1;ty++){
+    const key=z+'/'+tx+'/'+ty; want.add(key);
+    if(cur.querySelector(`[data-t="${key}"]`)) continue;
+    const im=document.createElementNS('http://www.w3.org/2000/svg','image');
+    im.setAttribute('data-t',key); im.setAttribute('x',tx*T-OX); im.setAttribute('y',ty*T-OY); im.setAttribute('width',T+0.6); im.setAttribute('height',T+0.6); im.setAttribute('preserveAspectRatio','none');
+    im.addEventListener('load',()=>{ if(TILES_OK!==true){ TILES_OK=true; document.querySelectorAll('.maplegend .attr').forEach(a=>a.hidden=false); document.querySelectorAll('.mapwrap').forEach(w=>w.classList.add('real')); } },{once:true});
+    im.addEventListener('error',()=>{ if(TILES_OK===null){ m.terr=(m.terr||0)+1; if(m.terr>=4){ TILES_OK=false; document.querySelectorAll('.tiles').forEach(g=>g.remove()); } } },{once:true});
+    im.setAttribute('href',TURL(z,tx,ty));
+    cur.appendChild(im);
+  }
+  [...cur.children].forEach(c=>{ if(!want.has(c.getAttribute('data-t'))) c.remove(); });
 }
 function placeChips(m){
   const ch = m.wrap.querySelector('.chips');
@@ -664,7 +804,7 @@ function placeChips(m){
 function attachPanZoom(m){
   const svg=m.svg; let drag=null, moved=false; const pts=new Map(); let pinch=null;
   const toUser=(cx,cy)=>{const r=svg.getBoundingClientRect(),v=m.vb;return [v.x+(cx-r.left)/r.width*v.w, v.y+(cy-r.top)/r.height*v.h];};
-  const zoomAt=(f,cx,cy)=>{const v=m.vb;const [ux,uy]=toUser(cx,cy);const nw=Math.min(Math.max(v.w*f,180),MW*2.2);const ff=nw/v.w;m.vb={x:ux-(ux-v.x)*ff,y:uy-(uy-v.y)*ff,w:nw,h:v.h*ff};applyVB(m);};
+  const zoomAt=(f,cx,cy)=>{const v=m.vb;const [ux,uy]=toUser(cx,cy);const nw=Math.min(Math.max(v.w*f,300),MMW*2.2);const ff=nw/v.w;m.vb={x:ux-(ux-v.x)*ff,y:uy-(uy-v.y)*ff,w:nw,h:v.h*ff};applyVB(m);};
   svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.deltaY>0?1.15:1/1.15,e.clientX,e.clientY);},{passive:false});
   svg.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]); if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])};drag=null;return;} drag={x:e.clientX,y:e.clientY,vb:{...m.vb}};moved=false;});
   svg.addEventListener('pointermove',e=>{ if(!pts.has(e.pointerId)) return; pts.set(e.pointerId,[e.clientX,e.clientY]);
@@ -677,8 +817,9 @@ function attachPanZoom(m){
   svg.addEventListener('keydown',e=>{const g=e.target.closest('.pin'); if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pinClick(m,g.dataset.pin);}});
   m.wrap.querySelector('.zoom').addEventListener('click',e=>{const b=e.target.closest('[data-z]'); if(!b) return; const r=svg.getBoundingClientRect(); if(b.dataset.z==='fit'){ fit(m,m.keys); applyVB(m); return;} zoomAt(b.dataset.z==='in'?1/1.4:1.4, r.left+r.width/2, r.top+r.height/2);});
 }
-function centreOn(m,k){ const p=pos(k); if(!p) return; const v=m.vb; const r=m.svg.getBoundingClientRect(); const w=Math.min(v.w,Math.max(420,(r.width||600)*1.15)); const h=v.h*w/v.w; m.vb={x:p.x-w/2,y:p.y-h*0.55,w,h}; applyVB(m); }
+function centreOn(m,k){ const p=pos(k); if(!p) return; const v=m.vb; const r=m.svg.getBoundingClientRect(); const w=Math.min(v.w,Math.max(700,(r.width||600)*1.9)); const h=v.h*w/v.w; m.vb={x:p.x-w/2,y:p.y-h*0.55,w,h}; applyVB(m); }
 function pinClick(m,k){
+  if(k==='home'){ window.open(M('Rua de Trás 31, 4050-615 Porto'),'_blank','noopener'); return; }
   if(m.id==='explore'){ S.sel=k; save(); renderDetail(); drawExploreMap(false); markResult(); }
   else { const el=document.querySelector(`[data-stop="${k}"]`); if(el){ el.scrollIntoView({block:'center'}); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),900);} m.sel=k; }
 }
@@ -703,10 +844,10 @@ function mini(k, stopNo){
     ${x.addr&&!travel?`<p class="addr">${esc(x.addr)}</p>`:''}
     ${more&&!travel?`<details><summary>What to do and tips</summary>${x.do&&x.do.length?`<h4>What to do there</h4><ul>${x.do.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}${x.tips&&x.tips.length?`<h4>Good to know</h4><ul>${x.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}${x.vs?`<p class="vs">${esc(x.vs)}</p>`:''}</details>`:''}
     ${x.map&&x.map!=='Porto'&&!travel?`<div class="links"><a class="g" href="${M(x.map)}" target="_blank" rel="noopener">Google Maps</a><a href="${AM(x.map)}" target="_blank" rel="noopener">Apple Maps</a>${LL[k]?`<a href="#place-${k}">On our map</a>`:''}</div>`:''}
-    ${!travel?voteHtml(k):''}
+    ${!travel?`<div class="vrow">${famHtml(k)}<span class="vlab">Your vote</span></div>`+voteHtml(k):''}
   </div></article>`;
 }
-const voteHtml = k => `<div class="vote" role="group" aria-label="Our vote on ${esc(A[k].n)}">${[['y','Yes'],['m','Maybe'],['n','No']].map(([c,l])=>`<button type="button" data-k="${k}" data-v="${c}" aria-pressed="${S.vote[k]===c}">${l}</button>`).join('')}</div>`;
+const voteHtml = k => `<div class="vote" role="group" aria-label="${S.me?esc(S.me)+'\'s':'Your'} vote on ${esc(A[k].n)}">${[['y','Yes'],['m','Maybe'],['n','No']].map(([c,l])=>`<button type="button" data-k="${k}" data-v="${c}" aria-pressed="${S.vote[k]===c}">${l}</button>`).join('')}</div>`;
 function renderPlan(refit=true){
   renderDays();
   const d = D.find(x=>x.id===S.day)||D[0], c = cost(d);
@@ -718,9 +859,9 @@ function renderPlan(refit=true){
     ${opts.length>1?`<div class="pick" role="group" aria-label="${esc(q||'Options')}"><span>${esc(q||'Options')}:</span>${opts.map(o=>`<button type="button" class="chip" aria-pressed="${o===v}" data-s="${d.id}-${i}" data-o="${o}">${esc(A[o].n)}</button>`).join('')}</div>`:''}
     ${mini(v)}</div></section>`}).join('');
   const trip = d.id==='23' ? A[chosen(d,0,d.slots[0][2])] : null;
-  drawMap('plan', stops, {numbered:num, route:stops, refit, offnote: trip && trip.cat==='trips' ? `${trip.n} is outside Porto: trains leave from São Bento or Campanhã. The pins show the evening back in town.` : ''});
-  const qs = stops.map(k=>A[k].map).filter(q=>q&&q!=='Porto');
-  $('maproute').innerHTML = qs.length>1 ? `<a class="btn ghost" href="${ROUTE(qs)}" target="_blank" rel="noopener">Walk today's stops in Google Maps</a>` : '';
+  drawMap('plan', stops, {numbered:num, route:['home'].concat(stops), refit, offnote: trip && trip.cat==='trips' ? `${trip.n} is outside Porto: trains leave from São Bento or Campanhã. The pins show the evening back in town.` : ''});
+  const qs = ['Rua de Trás 31, 4050-615 Porto'].concat(stops.map(k=>A[k].map).filter(q=>q&&q!=='Porto'));
+  $('maproute').innerHTML = qs.length>2 ? `<a class="btn ghost" href="${ROUTE(qs)}" target="_blank" rel="noopener">Walk today's stops from the flat</a>` : '';
 }
 
 /* ---------- explore ---------- */
@@ -730,7 +871,7 @@ const FILTERS = [
   ['day','Day',[['all','Any day']].concat(D.map(d=>[d.id,`${d.dow} ${d.num}: ${d.short}`]))],
   ['bk','Booking',[['all','Booking: any'],['need','Needs booking'],['walk','No booking']]],
   ['wx','Weather',[['all','Weather: any'],['in','Rain-proof'],['out','Outdoors']]],
-  ['v','Votes',[['all','Votes: all'],['y','Our yeses'],['m','Maybes'],['none','Not voted yet']]]
+  ['v','Votes',[['all','Votes: all'],['fav','Family favourites'],['y','My yeses'],['none','I haven\'t voted']]]
 ];
 function renderFilters(){
   $('filters').innerHTML = FILTERS.map(([f,l,opts])=>`<label class="sel${S.f[f]!=='all'?' on':''}"><span class="sr">${l}</span><select data-f="${f}">${opts.map(([v,t])=>`<option value="${v}"${S.f[f]===v?' selected':''}>${esc(t)}</option>`).join('')}</select></label>`).join('') + (Object.values(S.f).some(v=>v!=='all')||Q?`<button type="button" class="chip" id="clearf">Clear filters</button>`:'');
@@ -742,9 +883,9 @@ function matches(){
     if(f.day!=='all'&&!D.find(d=>d.id===f.day).slots.some(s=>s[2].includes(k))) return false;
     if(f.bk==='need'&&!x.bk) return false; if(f.bk==='walk'&&x.bk) return false;
     if(f.wx==='in'&&x.io!=='in') return false; if(f.wx==='out'&&!(x.io==='out'||x.io==='mix')) return false;
-    if(f.v==='none'?S.vote[k]:(f.v!=='all'&&S.vote[k]!==f.v)) return false;
+    if(f.v==='none'&&S.vote[k]) return false; if(f.v==='y'&&S.vote[k]!=='y') return false; if(f.v==='fav'&&tally(k).y<2) return false;
     if(q){ const hay=[x.n,x.desc,x.addr,catName(x.cat),(x.tags||[]).join(' '),(x.do||[]).join(' ')].join(' ').toLowerCase(); if(!hay.includes(q)) return false; }
-    return true;}).sort((a,b)=>(A[b].st||0)-(A[a].st||0));
+    return true;}).sort((a,b)=>S.f.v==='fav'?(score(b)-score(a))||((A[b].st||0)-(A[a].st||0)):(A[b].st||0)-(A[a].st||0));
 }
 function drawExploreMap(refit){
   const ks = matches().filter(k=>LL[k]);
@@ -755,8 +896,8 @@ function drawExploreMap(refit){
   drawMap('explore', ks, {sel:S.sel, refit, offnote:off});
 }
 function gauge(n){
-  const f=(n||0)/5, L=Math.PI*80;
-  return `<svg class="gauge" viewBox="0 0 220 118" role="img" aria-label="Our pick ${n||0} out of 5"><path d="M30 104 A80 80 0 0 1 190 104" fill="none" stroke="#EEF2F0" stroke-width="22" stroke-linecap="round"/><path d="M30 104 A80 80 0 0 1 190 104" fill="none" stroke="#F0A21B" stroke-width="22" stroke-linecap="round" stroke-dasharray="${(L*f).toFixed(1)} ${L.toFixed(1)}"${n?'':' opacity="0"'}/><text x="110" y="92" text-anchor="middle" font-size="36" font-weight="400">${n||'–'}/5</text><text x="110" y="112" text-anchor="middle" font-size="12" fill="#6F7672">our rating</text></svg>`;
+  const f=(n||0)/4, L=Math.PI*80;
+  return `<svg class="gauge" viewBox="0 0 220 118" role="img" aria-label="${n||0} of 4 want to go"><path d="M30 104 A80 80 0 0 1 190 104" fill="none" stroke="#EEF2F0" stroke-width="22" stroke-linecap="round"/><path d="M30 104 A80 80 0 0 1 190 104" fill="none" stroke="#F0A21B" stroke-width="22" stroke-linecap="round" stroke-dasharray="${(L*f).toFixed(1)} ${L.toFixed(1)}"${n?'':' opacity="0"'}/><text x="110" y="92" text-anchor="middle" font-size="36" font-weight="400">${n||0}/4</text><text x="110" y="112" text-anchor="middle" font-size="12" fill="#6F7672">want to go</text></svg>`;
 }
 function renderDetail(){
   const k=S.sel, x=A[k]; if(!x){ $('detail').innerHTML=''; return; }
@@ -771,7 +912,7 @@ function renderDetail(){
     ${x.map&&x.map!=='Porto'?`<div class="links"><a class="g" href="${M(x.map)}" target="_blank" rel="noopener">Google Maps</a><a href="${AM(x.map)}" target="_blank" rel="noopener">Apple Maps</a><a href="${P(x.map)}" target="_blank" rel="noopener">More photos</a></div>`:''}
   </article>
   <article class="panel pcard">${photo(k)}<div class="cap"><span>${esc(x.n)}</span><span>${esc(priceTxt(x))}</span></div></article>
-  <article class="panel gcard"><div class="hd"><div><h3>Family vote</h3><p class="s">Yes, maybe or no: saved on this device</p></div></div>${gauge(x.st)}<p class="inplan">${DAYOF[k]?'In the plan: '+esc(DAYOF[k].join('; ')):'Not in the day plan yet'}</p>${voteHtml(k)}</article>`;
+  <article class="panel gcard"><div class="hd"><div><h3>Family vote</h3><p class="s">${SYNC==='shared'?'Shared with everyone':'Saved on this device for now'}</p></div>${famHtml(k,true)}</div>${gauge(tally(k).y)}<ul class="who4">${FAM.map(([n,i,c])=>{const v=VOTES[n][k];return `<li><i class="av ${v||'nv'}" style="--c:${c}">${i}</i>${esc(n)}<b class="${v||''}">${v?VN[v]:'–'}</b></li>`;}).join('')}</ul><p class="inplan">${DAYOF[k]?'In the plan: '+esc(DAYOF[k].join('; ')):'Not in the day plan yet'}</p>${S.me?`<p class="vlab" style="margin:10px 0 0">Your vote, ${esc(S.me)}</p>`:`<button type="button" class="chip" data-pick="1" style="margin-top:10px">Choose who you are to vote</button>`}${voteHtml(k)}</article>`;
 }
 function renderResults(){
   const ks=matches();
@@ -779,7 +920,7 @@ function renderResults(){
   $('countsub').textContent = Q ? `matching “${Q}”` : (S.f.cat!=='all'? catName(S.f.cat).toLowerCase() : 'to choose from');
   $('catnote').innerHTML = NOTES[S.f.cat]?`<p class="catnote note">${esc(NOTES[S.f.cat])}</p>`:'';
   const vc={y:'#141414',m:'#F0A21B',n:'#C9D0CC'};
-  $('results').innerHTML = ks.map(k=>{const x=A[k];return `<button type="button" class="panel rc" data-sel="${k}" aria-current="${k===S.sel}">${photo(k,false)}<span class="tx"><h3>${esc(x.n)}</h3><span class="row"><span>${esc(catName(x.cat))}</span><span>${esc(priceTxt(x))}</span></span><span class="row" style="margin-top:4px">${stars(x.st,false)||'<span></span>'}${S.vote[k]?`<span class="vdot" style="background:${vc[S.vote[k]]}" title="Voted"></span>`:''}</span></span></button>`;}).join('') || '<p>Nothing matches these filters.</p>';
+  $('results').innerHTML = ks.map(k=>{const x=A[k];return `<button type="button" class="panel rc" data-sel="${k}" aria-current="${k===S.sel}">${photo(k,false)}<span class="tx"><h3>${esc(x.n)}</h3><span class="row"><span>${esc(catName(x.cat))}</span><span>${esc(priceTxt(x))}</span></span><span class="row" style="margin-top:4px">${stars(x.st,false)||'<span></span>'}${famHtml(k)}</span></span></button>`;}).join('') || '<p>Nothing matches these filters.</p>';
 }
 function markResult(){ document.querySelectorAll('#results [data-sel]').forEach(b=>b.setAttribute('aria-current',b.dataset.sel===S.sel)); }
 function renderExplore(refit=true){ renderFilters(); renderResults(); renderDetail(); drawExploreMap(refit); }
@@ -788,19 +929,24 @@ function renderExplore(refit=true){ renderFilters(); renderResults(); renderDeta
 function renderBooks(){
   $('books').innerHTML = BOOK.map(([id,t,s,k])=>`<li><input type="checkbox" id="${id}" ${S.done[id]?'checked':''}><label for="${id}"><b>${esc(t)}</b><span>${esc(s)}</span></label></li>`).join('');
   const fk = Object.keys(A).filter(k=>['food','xmas'].includes(A[k].cat)&&!['shop','leftovers','cookEve'].includes(k)).sort((a,b)=>(A[b].bk||0)-(A[a].bk||0)||(A[b].st||0)-(A[a].st||0));
-  $('foodlist').innerHTML = fk.map(k=>{const x=A[k];return `<li>${photo(k,false)}<div><b>${esc(x.n)}</b><span class="s">${esc(x.pt||'')}${x.bk?' · '+BK[x.bk]:' · Walk in'}${x.x?' · '+esc(x.x):''}</span> <a class="more" href="#place-${k}">Details</a>${voteHtml(k)}</div></li>`;}).join('');
+  $('foodlist').innerHTML = fk.map(k=>{const x=A[k];return `<li>${photo(k,false)}<div><b>${esc(x.n)}</b><span class="s">${esc(x.pt||'')}${x.bk?' · '+BK[x.bk]:' · Walk in'}${x.x?' · '+esc(x.x):''}</span> <a class="more" href="#place-${k}">Details</a><div class="vrow">${famHtml(k)}</div>${voteHtml(k)}</div></li>`;}).join('');
 }
 function listText(){
-  const g = c => IDEA_KEYS.filter(k=>S.vote[k]===c).map(k=>'- '+A[k].n);
+  const who = k => FAM.map(([n])=>VOTES[n][k]?n+' '+VN[VOTES[n][k]]:'').filter(Boolean).join(', ');
+  const ks = IDEA_KEYS.filter(k=>score(k)>0).sort((a,b)=>score(b)-score(a));
   const picks = D.map(d=>d.dow+' '+d.num+': '+d.slots.map(([, , o],i)=>A[chosen(d,i,o)].n).join(', '));
-  return ['Porto at Christmas: our list','','Yes:'].concat(g('y')).concat(['','Maybe:']).concat(g('m')).concat(['','Day plan:']).concat(picks).join('\n');
+  return ['Porto at Christmas: what we want to do',''].concat(ks.map(k=>'- '+A[k].n+' ('+who(k)+')')).concat(['','Day plan:']).concat(picks).join('\n');
 }
 function renderList(){
-  const grp = c => IDEA_KEYS.filter(k=>S.vote[k]===c);
-  const y=grp('y'),m=grp('m'),n=grp('n');
-  $('listsub').textContent = `${y.length} yes, ${m.length} maybe`;
-  const col=(t,bg,ks,empty)=>`<div class="panel"><div class="phead"><span class="dot" style="background:${bg}"></span><h3>${t}</h3></div><ul class="lst">${ks.length?ks.map(k=>`<li><a href="#place-${k}" style="text-decoration:none">${esc(A[k].n)}</a> <span class="e">· ${esc(priceTxt(A[k]))}</span></li>`).join(''):`<li class="e">${empty}</li>`}</ul></div>`;
-  $('listcols').innerHTML = col('Yes','#141414',y,'Nothing yet: vote in Explore.')+col('Maybe','#F0A21B',m,'No maybes yet.')+col('No','#C9D0CC',n,'Nothing ruled out yet.')+
+  const voted = IDEA_KEYS.filter(k=>FAM.some(([n])=>VOTES[n][k]));
+  const fav = voted.filter(k=>tally(k).y>=3||(tally(k).y>=2&&tally(k).n===0)).sort((a,b)=>score(b)-score(a));
+  const some = voted.filter(k=>!fav.includes(k)&&score(k)>0).sort((a,b)=>score(b)-score(a));
+  const out = voted.filter(k=>score(k)<=0&&tally(k).y===0).sort((a,b)=>score(a)-score(b));
+  $('listsub').textContent = `${fav.length} favourites so far`;
+  const row = k => `<li><a href="#place-${k}" style="text-decoration:none">${esc(A[k].n)}</a>${famHtml(k)}<span class="e">${esc(priceTxt(A[k]))}</span></li>`;
+  const col=(t,bg,ks,empty)=>`<div class="panel"><div class="phead"><span class="dot" style="background:${bg}"></span><h3>${t}</h3></div><ul class="lst fam-l">${ks.length?ks.map(row).join(''):`<li class="e">${empty}</li>`}</ul></div>`;
+  const prog = `<div class="panel"><div class="phead"><svg><use href="#i-heart"/></svg><h3>Who has voted</h3></div><ul class="lst">${FAM.map(([n,i,c])=>{const cnt=IDEA_KEYS.filter(k=>VOTES[n][k]).length;return `<li class="prog"><i class="av y" style="--c:${c}">${i}</i>${esc(n)}<span class="bar"><span style="width:${Math.round(cnt/IDEA_KEYS.length*100)}%"></span></span><span class="e">${cnt} of ${IDEA_KEYS.length}</span></li>`;}).join('')}</ul></div>`;
+  $('listcols').innerHTML = col('Family favourites','#141414',fav,'Nothing yet: vote in Explore.')+col('Some interest','#F0A21B',some,'No mixed votes yet.')+col('Ruled out','#C9D0CC',out,'Nothing ruled out yet.')+prog+
    `<div class="panel"><div class="phead"><svg><use href="#i-cal"/></svg><h3>Our day plan</h3></div><ul class="lst">${D.map(d=>`<li><a href="#day-${d.id}" style="text-decoration:none">${d.dow} ${d.num}</a> <span class="e">${esc(d.slots.map(([, , o],i)=>A[chosen(d,i,o)].n).filter((v,i,a)=>!/^(Flight|Metro|Drop|Check|Rest)/.test(v)).join(', '))}</span></li>`).join('')}</ul></div>`;
 }
 function renderTips(){ $('tipbox').innerHTML = TIPS.map(([h,l],i)=>`<div class="panel"><div class="phead"><svg><use href="#i-bulb"/></svg><h3>${esc(h)}</h3></div><ul>${l.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`).join(''); }
@@ -829,9 +975,10 @@ $('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]'); if(
 $('days').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return; const i=D.findIndex(d=>d.id===S.day); S.day=D[(i+(e.key==='ArrowRight'?1:D.length-1))%D.length].id; show('plan'); $('tab-'+S.day).focus();});
 document.querySelector('main').addEventListener('click',e=>{
   const o=e.target.closest('[data-o]'); if(o){S.pick[o.dataset.s]=o.dataset.o; save(); renderPlan(false); return;}
-  const v=e.target.closest('[data-v]'); if(v){const k=v.dataset.k; S.vote[k]= S.vote[k]===v.dataset.v?undefined:v.dataset.v; save();
+  if(e.target.closest('[data-pick]')){ openPicker(); return; }
+  const v=e.target.closest('[data-v]'); if(v){ if(!S.me){ openPicker(); return; } const k=v.dataset.k; if(S.vote[k]===v.dataset.v) delete S.vote[k]; else S.vote[k]=v.dataset.v; save(); pushVotes();
     document.querySelectorAll(`[data-k="${k}"]`).forEach(b=>b.setAttribute('aria-pressed',S.vote[k]===b.dataset.v));
-    if(S.view==='explore'){ renderResults(); drawExploreMap(false); } if(S.view==='list') renderList(); return;}
+    refreshFam(k); if(S.view==='explore'&&S.sel===k) renderDetail(); if(S.view==='list') renderList(); return;}
   const r=e.target.closest('[data-sel]'); if(r){S.sel=r.dataset.sel; save(); renderDetail(); drawExploreMap(false); markResult(); if(MAPS.explore&&LL[S.sel]) centreOn(MAPS.explore,S.sel); $('mw-explore').scrollIntoView({block:'start'}); return;}
   if(e.target.id==='clearf'){ S.f={cat:'all',day:'all',bk:'all',wx:'all',v:'all'}; Q=''; $('q').value=''; save(); renderExplore(true); return; }
   if(e.target.id==='copy'){ const txt=listText(); const done=()=>{$('copied').textContent='Copied: paste it in the family chat.';};
@@ -849,10 +996,14 @@ addEventListener('hashchange',route);
 function snap(){ try{ window.claude?.hot?.snapshot?.(()=>S); }catch(e){} }
 $('wxtop').innerHTML = `<svg aria-hidden="true"><use href="#i-sun"/></svg>Dry all week · sunny 25th and 26th`;
 hero();
-const start = data => { if(data && data.vote) S = {...S,...data,f:{...S.f,...(data.f||{})}}; if(S.view==='ideas') S.view='explore'; route(); };
+$('who').addEventListener('click',openPicker);
+$('pickme').addEventListener('click',e=>{ const b=e.target.closest('[data-me]'); if(b){ if(b.dataset.me) setMe(b.dataset.me); else $('pickme').hidden=true; } else if(e.target.id==='pickme'&&S.me) $('pickme').hidden=true; });
+setSync();
+if(FB){ pullVotes(); setInterval(()=>{ if(document.visibilityState==='visible') pullVotes(); },20000); addEventListener('focus',pullVotes); }
+const start = data => { if(data && data.vote) S = {...S,...data,f:{...S.f,...(data.f||{})}}; if(S.me&&VOTES[S.me]){ Object.assign(VOTES[S.me],S.vote); S.vote=VOTES[S.me]; } if(S.view==='ideas') S.view='explore'; route(); setSync(); if(!S.me) openPicker(); };
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 
-addEventListener('claude:export',e=>e.detail.setRows('#results',IDEA_KEYS.map(k=>({Idea:A[k].n,Category:catName(A[k].cat),'Our pick':A[k].st?A[k].st+'/5':'',Vote:{y:'Yes',m:'Maybe',n:'No'}[S.vote[k]]||'',Price:A[k].pt||'',Booking:BK[A[k].bk||0],'Rain-proof':A[k].io==='in'?'Yes':'',Christmas:A[k].x||'',Address:A[k].addr||'',Description:A[k].desc||'',Tips:(A[k].tips||[]).join(' ')}))));
+addEventListener('claude:export',e=>e.detail.setRows('#results',IDEA_KEYS.map(k=>({Idea:A[k].n,Category:catName(A[k].cat),'Our pick':A[k].st?A[k].st+'/5':'',...Object.fromEntries(FAM.map(([n])=>[n,{y:'Yes',m:'Maybe',n:'No'}[VOTES[n][k]]||''])),Price:A[k].pt||'',Booking:BK[A[k].bk||0],'Rain-proof':A[k].io==='in'?'Yes':'',Christmas:A[k].x||'',Address:A[k].addr||'',Description:A[k].desc||'',Tips:(A[k].tips||[]).join(' ')}))));
 }
 </script>
 </body>
