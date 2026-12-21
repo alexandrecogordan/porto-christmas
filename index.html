@@ -274,6 +274,7 @@ textarea.copy{width:100%;height:180px;margin-top:10px;border:1px solid var(--lin
 .prog .bar span{display:block;height:100%;background:var(--ink);border-radius:6px}
 .prog .e{font-size:12.5px}
 .maplegend .attr a{color:inherit}
+.tiles image{filter:saturate(.8)}
 .mapwrap.real .base{display:none}
 @media (max-width:1100px){.detail{grid-template-columns:1fr 1fr}.detail .dcard{grid-column:1/-1}}
 @media (max-width:900px){
@@ -411,7 +412,7 @@ textarea.copy{width:100%;height:180px;margin-top:10px;border:1px solid var(--lin
 
     <footer>
       <p>Prices, hours and Christmas openings were checked online on 21 December 2026; confirm the day before. Pins on the map are approximate: use the Maps links for directions. Day-trip prices are rough train fares per person.</p>
-      <p>Photos from Wikimedia Commons, credited on each photo under their Creative Commons licences. Pick your name to vote: everyone's votes show side by side. Booking ticks stay on each phone. Map data © OpenStreetMap contributors, map style © CARTO.</p>
+      <p>Photos from Wikimedia Commons, credited on each photo under their Creative Commons licences. Pick your name to vote: everyone's votes show side by side. Booking ticks stay on each phone. Map © OpenStreetMap contributors.</p>
     </footer>
   </div>
 </div>
@@ -733,7 +734,7 @@ function drawMap(id, keys, opts={}){
   const wrap = $('mw-'+id);
   let m = MAPS[id];
   if(!m){
-    wrap.innerHTML = `<svg class="map" viewBox="0 0 ${MMW} ${MMH}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Illustrated map of central Porto"><style>.mlab{font:500 19px Outfit,sans-serif;fill:#8E9691;letter-spacing:2px;text-transform:uppercase}.mlab.s{font-size:15px;letter-spacing:1px}.mriver{font:italic 300 30px Outfit,sans-serif;fill:#7FA9B5}.pnum{font:500 14px Outfit,sans-serif;fill:#fff}.poff{font:500 14px Outfit,sans-serif;fill:#6F7672;paint-order:stroke;stroke:#EEF1EE;stroke-width:5px}.hlab{font:500 13px Outfit,sans-serif;fill:#141414}</style><g class="base" transform="scale(${BSX} ${BSY})">${baseMap().replaceAll('blk','blk'+id)}</g><g class="tiles"><g class="old"></g><g class="cur"></g></g><path class="route" fill="none" stroke="#141414" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/><g class="pins"></g></svg><div class="frame"></div><div class="zoom"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="fit" aria-label="Fit all pins" style="font-size:13px">fit</button></div><div class="maplegend">Pins are approximate<span class="attr" hidden> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a></span></div><div class="chips" hidden></div><div class="offnote"></div>`;
+    wrap.innerHTML = `<svg class="map" viewBox="0 0 ${MMW} ${MMH}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Illustrated map of central Porto"><style>.mlab{font:500 19px Outfit,sans-serif;fill:#8E9691;letter-spacing:2px;text-transform:uppercase}.mlab.s{font-size:15px;letter-spacing:1px}.mriver{font:italic 300 30px Outfit,sans-serif;fill:#7FA9B5}.pnum{font:500 14px Outfit,sans-serif;fill:#fff}.poff{font:500 14px Outfit,sans-serif;fill:#6F7672;paint-order:stroke;stroke:#EEF1EE;stroke-width:5px}.hlab{font:500 13px Outfit,sans-serif;fill:#141414}</style><g class="base" transform="scale(${BSX} ${BSY})">${baseMap().replaceAll('blk','blk'+id)}</g><g class="tiles"><g class="old"></g><g class="cur"></g></g><path class="route" fill="none" stroke="#141414" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/><g class="pins"></g></svg><div class="frame"></div><div class="zoom"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="fit" aria-label="Fit all pins" style="font-size:13px">fit</button></div><div class="maplegend">Pins are approximate<span class="attr" hidden> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</span></div><div class="chips" hidden></div><div class="offnote"></div>`;
     m = MAPS[id] = {id, wrap, svg: wrap.querySelector('svg'), vb:null, keys:[], sel:null};
     attachPanZoom(m);
   }
@@ -766,12 +767,12 @@ function applyVB(m){
   placeChips(m); queueTiles(m);
 }
 let TILES_OK = null;
-const TURL = (z,x,y) => `https://${'abcd'[(x+y)%4]}.basemaps.cartocdn.com/rastertiles/voyager/${z}/${x}/${y}@2x.png`;
+const TURL = (z,x,y) => `https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
 function queueTiles(m){ if(m.tq) return; m.tq=requestAnimationFrame(()=>{ m.tq=0; updateTiles(m); }); }
 function updateTiles(m){
   if(TILES_OK===false) return;
   const v=m.vb, k=m.k||1;
-  const z=Math.max(12,Math.min(19,Math.round(ZR-Math.log2(Math.max(k,0.01)))));
+  const z=Math.max(12,Math.min(19,Math.round(ZR-Math.log2(Math.max(k,0.01))+((window.devicePixelRatio||1)>1.4?0.6:0))));
   const T=256*2**(ZR-z);
   const x0=Math.floor((v.x+OX)/T), x1=Math.floor((v.x+v.w+OX)/T), y0=Math.floor((v.y+OY)/T), y1=Math.floor((v.y+v.h+OY)/T);
   if((x1-x0+1)*(y1-y0+1)>120) return;
