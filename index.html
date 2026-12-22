@@ -388,6 +388,31 @@ html.noscroll,html.noscroll body{overflow:hidden}
 .ilist p{margin:8px 0 0;font-size:14.5px;color:#3d433f}
 .ix{border:0;background:none;color:var(--faint);font-size:12.5px;cursor:pointer;text-decoration:underline}
 @media (hover:none){.chips{display:none!important}}
+/* map: locate, full screen, labels */
+.zoom button{display:grid;place-items:center;color:var(--ink)}
+.zoom button svg{width:18px;height:18px}
+.zoom button[data-z=fit]{font-size:12.5px;font-family:inherit}
+.locbtn.busy svg{animation:lb 1s ease-in-out infinite}
+@keyframes lb{50%{opacity:.25}}
+.locbtn.on{color:#1A73E8}
+.locbtn.on.follow{background:#1A73E8!important;color:#fff}
+.fsbtn,.locbtn{position:absolute;right:14px;top:14px;z-index:7;width:38px;height:38px;border:0;border-radius:50%;background:#fff;box-shadow:var(--sh);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.locbtn{top:60px}
+.fsbtn svg,.locbtn svg{width:18px;height:18px}
+.maptoast{position:absolute;left:14px;right:64px;top:14px;z-index:8;background:var(--ink);color:#fff;border-radius:12px;padding:10px 13px;font-size:13.5px;line-height:1.4;opacity:0;transform:translateY(-6px);transition:.25s;pointer-events:none}
+.maptoast.on{opacity:1;transform:none}
+.mapwrap:not(.real) .wash{display:none}
+.mapwrap.fs{position:fixed!important;inset:0;height:auto!important;width:auto;z-index:80;border-radius:0;box-shadow:none;margin:0}
+.mapwrap.fs .fsbtn,.mapwrap.fs .locbtn{top:calc(12px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right))}
+.mapwrap.fs .locbtn{top:calc(58px + env(safe-area-inset-top))}
+.mapwrap.fs .maptoast,.mapwrap.fs .offnote{top:calc(12px + env(safe-area-inset-top))}
+.mapwrap.fs .maplegend{top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom))}
+.mapwrap.fs .zoom{bottom:calc(14px + env(safe-area-inset-bottom))!important;right:calc(12px + env(safe-area-inset-right))}
+.mapwrap.fs .peek{bottom:calc(36px + env(safe-area-inset-bottom))}
+.mapwrap.fs.explore .zoom{bottom:calc(150px + env(safe-area-inset-bottom))!important}
+@media (max-width:760px){.mapwrap.explore .zoom{bottom:130px}}
+html.mapfs .rail,html.mapfs .tabbar,html.mapfs .bnav{visibility:hidden}
+.mapwrap.explore .maplegend{left:14px;right:auto}
 /* family voting */
 .av{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-size:9.5px;font-weight:600;font-style:normal;border:2px solid #fff;background:#EEF1EF;color:#A5ACA8;flex:none}
 .fam{display:inline-flex;align-items:center}
@@ -504,6 +529,8 @@ html.noscroll,html.noscroll body{overflow:hidden}
     <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2" fill="currentColor"/><path d="M10 21l2-6 3 3v3M8 11l3-3h3l2 4 3 1M11 8l-1 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="currentColor"/></symbol>
     <symbol id="i-cards" viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7v11a3 3 0 0 0 3 3h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="spark" viewBox="0 0 20 20"><path d="M10 0C11 7 13 9 20 10 13 11 11 13 10 20 9 13 7 11 0 10 7 9 9 7 10 0z"/></symbol>
   </defs>
 </svg>
@@ -732,7 +759,7 @@ const BOOK = [
 
 /* ---------- tips ---------- */
 const TIPS = [
-  ['Use it like an app',['On iPhone, open the site in Safari, tap Share, then Add to Home Screen. It then opens full screen like an app.','Tap any place for details, directions, booking links and votes. Swipe the details down to close them.','Quick vote (in Explore or Our list) is the fastest way to give your yes, maybe or no.','Got an idea that isn\'t here? Add it under Family ideas in Our list.']],
+  ['Use it like an app',['On iPhone, open the site in Safari, tap Share, then Add to Home Screen. It then opens full screen like an app.','Tap any place for details, directions, booking links and votes. Swipe the details down to close them.','Quick vote (in Explore or Our list) is the fastest way to give your yes, maybe or no.','Got an idea that isn\'t here? Add it under Family ideas in Our list.','On the maps, the arrow button shows where you are (allow location when asked) and walking times then count from you. The corner button opens the map full screen.']],
   ['Getting around',['The centre is walkable, but the hills slow you down: plan fewer things per day than you think.','Bolt is often slightly cheaper than Uber: check both apps before each ride.','Rides cost more late at night.','Metro: each person taps their own ticket or bank card, every journey.','Tram 1 doesn\'t take Andante: pay the driver €6.']],
   ['Weather',['December usually brings some rain: pack a small umbrella and shoes with grip, as wet cobbles are slippery.','Forecast for us: dry and cloudy 22 to 24, sunny 25 and 26. Keep the river and viewpoints for the sunny days.','If it rains, use the "Rain-proof" filter in Ideas.']],
   ['Money savers',['The Livraria Lello ticket counts towards a Lello Editions book, so buy one there.','Eat a street or two back from the Ribeira quay: the same dishes cost less.','Bread, olives and butter put on the table are charged if you eat them: send them back if you don\'t want them.','Tipping isn\'t expected; round up or leave 5 to 10% for good service.','Gazela prefers cash; carry some euros.']],
@@ -821,9 +848,10 @@ const BUSY = {
   gaia:{h:[0,0,1,1,2,2,2,2,2,2,2,1,1],best:'Afternoon, then cross back at sunset'}
 };
 const hav = (a,b) => { const R=6371000, r=Math.PI/180, dLa=(b[0]-a[0])*r, dLo=(b[1]-a[1])*r; const s=Math.sin(dLa/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(s)); };
-const walkMin = k => { const l=LL[k]; if(!l) return null; return Math.max(2, Math.round(hav(HOME,l)*1.35/75)); };
-const walkTxt = k => { const w=walkMin(k); if(w===null) return ''; return w>35 ? 'Metro or taxi from the flat' : `${w} min walk from the flat`; };
-const DIR = (q,w) => 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(FLAT) + '&destination=' + encodeURIComponent(q) + '&travelmode=' + (w!==null&&w>35?'transit':'walking');
+const ORIGIN = () => (typeof locNear==='function' && locNear()) ? [LOC.fix.lat,LOC.fix.lon] : HOME;
+const walkMin = k => { const l=LL[k]; if(!l) return null; return Math.max(1, Math.round(hav(ORIGIN(),l)*1.35/75)); };
+const walkTxt = k => { const w=walkMin(k); if(w===null) return ''; const fr = locNear() ? 'from you' : 'from the flat'; return w>35 ? 'Metro or taxi '+fr : `${w} min walk ${fr}`; };
+const DIR = (q,w) => 'https://www.google.com/maps/dir/?api=1' + (locNear() ? '' : '&origin=' + encodeURIComponent(FLAT)) + '&destination=' + encodeURIComponent(q) + '&travelmode=' + (w!==null&&w>35?'transit':'walking');
 const lisbon = () => { const f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()); const g=t=>f.find(p=>p.type===t).value; return {date:`${g('year')}-${g('month')}-${g('day')}`, hm:`${g('hour')}:${g('minute')}`, h:+g('hour')}; };
 const NOW = lisbon();
 const TODAYID = NOW.date.startsWith('2026-12-') && D.some(d=>d.id===NOW.date.slice(8)) ? NOW.date.slice(8) : null;
@@ -941,14 +969,15 @@ function pinSvg(k, n, selected){
   const core = n ? `<circle r="14" fill="#141414" stroke="#fff" stroke-width="2.5"/><text y="5" text-anchor="middle" class="pnum">${n}</text>`
     : selected ? `<circle class="halo" r="26" fill="#F0A21B" fill-opacity=".28"/><circle r="11" fill="#F0A21B"/><circle r="5" fill="#141414"/>`
     : `<circle class="halo" r="19" fill="#F0A21B" fill-opacity="${voted?'.45':'.22'}"/><circle r="7" fill="${voted?'#141414':'#F0A21B'}" stroke="#fff" stroke-width="2"/>`;
-  return `<g class="pin" data-pin="${k}" tabindex="0" role="button" aria-label="${esc(x.n)}" data-x="${p.x}" data-y="${p.y}" transform="translate(${p.x} ${p.y})">${core}${p.off&&p.label?`<text y="34" text-anchor="middle" class="poff">${esc(p.label)}</text>`:''}</g>`;
+  const lx = n?20:selected?16:13;
+  return `<g class="pin" data-pin="${k}" tabindex="0" role="button" aria-label="${esc(x.n)}" data-x="${p.x}" data-y="${p.y}" transform="translate(${p.x} ${p.y})">${core}<text class="plab" x="${lx}" y="5" data-w="${shortName(x.n).length*7.4+6}">${esc(shortName(x.n))}</text>${p.off&&p.label?`<text y="34" text-anchor="middle" class="poff">${esc(p.label)}</text>`:''}</g>`;
 }
 function homeSvg(){ const p=pos('home'); return `<g class="pin home" data-pin="home" tabindex="0" role="button" aria-label="Our flat, Rua de Trás 31" data-x="${p.x}" data-y="${p.y}" transform="translate(${p.x} ${p.y})"><rect x="-17" y="-17" width="34" height="34" rx="10" fill="#141414" stroke="#fff" stroke-width="2.5"/><path d="M-8 1 L0 -7 L8 1 M-5.5 -1 V8 H5.5 V-1" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(24 0)"><rect x="0" y="-12" width="74" height="24" rx="8" fill="#fff" stroke="#E3E8E5"/><text x="37" y="4.5" text-anchor="middle" class="hlab">Our flat</text></g></g>`; }
 function drawMap(id, keys, opts={}){
   const wrap = $('mw-'+id);
   let m = MAPS[id];
   if(!m){
-    wrap.innerHTML = `<svg class="map" viewBox="0 0 ${MMW} ${MMH}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Illustrated map of central Porto"><style>.mlab{font:500 19px Outfit,sans-serif;fill:#8E9691;letter-spacing:2px;text-transform:uppercase}.mlab.s{font-size:15px;letter-spacing:1px}.mriver{font:italic 300 30px Outfit,sans-serif;fill:#7FA9B5}.pnum{font:500 14px Outfit,sans-serif;fill:#fff}.poff{font:500 14px Outfit,sans-serif;fill:#6F7672;paint-order:stroke;stroke:#EEF1EE;stroke-width:5px}.hlab{font:500 13px Outfit,sans-serif;fill:#141414}</style><g class="base" transform="scale(${BSX} ${BSY})">${baseMap().replaceAll('blk','blk'+id)}</g><g class="tiles"><g class="old"></g><g class="cur"></g></g><path class="route rc0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><path class="route" fill="none" stroke="#141414" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round" stroke-linejoin="round"/><g class="pins"></g></svg><div class="frame"></div><div class="zoom"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="fit" aria-label="Fit all pins" style="font-size:13px">fit</button></div><div class="maplegend">Pins are approximate<span class="attr" hidden> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</span></div><div class="chips" hidden></div><div class="offnote"></div>`;
+    wrap.innerHTML = `<svg class="map" viewBox="0 0 ${MMW} ${MMH}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Illustrated map of central Porto"><style>.mlab{font:500 19px Outfit,sans-serif;fill:#8E9691;letter-spacing:2px;text-transform:uppercase}.mlab.s{font-size:15px;letter-spacing:1px}.mriver{font:italic 300 30px Outfit,sans-serif;fill:#7FA9B5}.pnum{font:500 14px Outfit,sans-serif;fill:#fff}.poff{font:500 14px Outfit,sans-serif;fill:#6F7672;paint-order:stroke;stroke:#EEF1EE;stroke-width:5px}.hlab{font:500 13px Outfit,sans-serif;fill:#141414}.plab{font:500 13px Outfit,sans-serif;fill:#141414;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;display:none}.zin .plab.show{display:inline}.mepulse{animation:mep 2s ease-out infinite;transform-origin:0 0}@keyframes mep{0%{transform:scale(1);opacity:.5}100%{transform:scale(3.2);opacity:0}}</style><g class="base" transform="scale(${BSX} ${BSY})">${baseMap().replaceAll('blk','blk'+id)}</g><g class="tiles"><g class="old"></g><g class="cur"></g></g><rect class="wash" x="-100000" y="-100000" width="200000" height="200000" fill="#fff" opacity=".2"/><path class="route rc0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><path class="route" fill="none" stroke="#141414" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round" stroke-linejoin="round"/><g class="pins"></g><g class="me"></g></svg><div class="frame"></div><button type="button" class="fsbtn" data-fs="1" aria-label="Full screen map"><svg aria-hidden="true"><use href="#i-full"/></svg></button><button type="button" class="locbtn" aria-label="Show where I am"><svg aria-hidden="true"><use href="#i-nav"/></svg></button><div class="maptoast" role="status"></div><div class="zoom"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="fit" aria-label="Fit all pins">fit</button></div><div class="maplegend">Pins are approximate<span class="attr" hidden> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</span></div><div class="chips" hidden></div><div class="offnote"></div>`;
     m = MAPS[id] = {id, wrap, svg: wrap.querySelector('svg'), vb:null, keys:[], sel:null};
     attachPanZoom(m);
   }
@@ -978,8 +1007,97 @@ function applyVB(m){
   const r = m.svg.getBoundingClientRect(); const k = r.width ? v.w/r.width : 1; m.k=k;
   m.svg.querySelectorAll('.pin').forEach(g=>{ const s = k*(g.dataset.pin===m.hover?1.35:1); g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${s.toFixed(3)})`); });
   m.svg.querySelectorAll('.mlab,.mriver').forEach(t=>t.style.fontSize='');
-  placeChips(m); queueTiles(m);
+  labelPins(m); placeMe(m); placeChips(m); queueTiles(m);
 }
+const shortName = n => { let s=n.split(/[:(]/)[0].trim(); return s.length>24 ? s.slice(0,23).trim()+'…' : s; };
+function labelPins(m){
+  const k=m.k||1, zin = k <= (m.id==='plan'?2.2:1.15);
+  m.svg.classList.toggle('zin', zin); if(!zin) return;
+  const v=m.vb, boxes=[], gs=[...m.svg.querySelectorAll('.pin:not(.home)')];
+  const prio = g => (g.dataset.pin===m.sel?100:0) + (A[g.dataset.pin]&&A[g.dataset.pin].st||0);
+  gs.sort((a,b)=>prio(b)-prio(a));
+  const hit = (b) => boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
+  // pins themselves block labels
+  gs.forEach(g=>{ const x=(g.dataset.x-v.x)/k, y=(g.dataset.y-v.y)/k; boxes.push([x-9,y-9,x+9,y+9]); });
+  const hp=pos('home'); if(hp){ const x=(hp.x-v.x)/k, y=(hp.y-v.y)/k; boxes.push([x-18,y-18,x+100,y+14]); }
+  gs.forEach(g=>{ const tx=g.querySelector('.plab'); if(!tx) return; const x=(g.dataset.x-v.x)/k, y=(g.dataset.y-v.y)/k, w=+tx.dataset.w, lx=+tx.getAttribute('x');
+    const b=[x+lx-2,y-9,x+lx+w,y+9]; const ok=!hit(b); tx.classList.toggle('show',ok); if(ok) boxes.push(b); });
+}
+
+/* ---------- where am I ---------- */
+const LOC = {watch:null, fix:null, follow:false, asked:false};
+const NEAR_M = 15000;
+const locNear = () => LOC.fix && (Date.now()-LOC.fix.t) < 15*60*1000 && hav(HOME,[LOC.fix.lat,LOC.fix.lon]) < NEAR_M;
+const mpm = lat => WORLD/(40075016.686*Math.cos(lat*Math.PI/180));
+function placeMe(m){
+  const g=m.svg.querySelector('.me'); if(!g) return;
+  if(!locNear()){ if(g.firstChild) g.innerHTML=''; return; }
+  const f=LOC.fix, [x,y]=mp(f.lat,f.lon), k=m.k||1, acc=Math.min(f.acc,800)*mpm(f.lat);
+  const cone = (f.hd!==null && f.hd!==undefined && !isNaN(f.hd) && f.sp>0.6) ? `<path d="M0 0 L-10 -30 A32 32 0 0 1 10 -30 Z" fill="#1A73E8" opacity=".35" transform="rotate(${f.hd})"/>` : '';
+  g.innerHTML = `<circle cx="${x}" cy="${y}" r="${acc.toFixed(1)}" fill="#1A73E8" fill-opacity=".1" stroke="#1A73E8" stroke-opacity=".35" vector-effect="non-scaling-stroke"/><g transform="translate(${x} ${y}) scale(${k.toFixed(3)})" class="medot" aria-label="You are here">${cone}<circle class="mepulse" r="9" fill="#1A73E8"/><circle r="10" fill="#fff" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))"/><circle r="7" fill="#1A73E8"/></g>`;
+}
+function mapToast(msg, ms=6000){
+  document.querySelectorAll('.mapwrap .maptoast').forEach(el=>{ el.textContent=msg; el.classList.add('on'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('on'),ms); });
+}
+function centreMe(m){
+  if(!m||!locNear()) return; const [x,y]=mp(LOC.fix.lat,LOC.fix.lon); const r=m.svg.getBoundingClientRect(); const v=m.vb;
+  const w=Math.min(v.w, Math.max(320,(r.width||390)*1.1)); const h=v.h*w/v.w; m.vb={x:x-w/2,y:y-h/2,w,h}; applyVB(m);
+}
+function locState(){ document.querySelectorAll('.locbtn').forEach(b=>{ b.classList.toggle('busy', !!LOC.watch && !LOC.fix); b.classList.toggle('on', locNear()); b.classList.toggle('follow', locNear() && LOC.follow); }); }
+function onFix(p){
+  const first=!LOC.fix, prev=LOC.fix;
+  LOC.fix={lat:p.coords.latitude, lon:p.coords.longitude, acc:p.coords.accuracy||50, hd:p.coords.heading, sp:p.coords.speed||0, t:Date.now()};
+  try{ localStorage.setItem('porto-loc','1'); }catch(e){}
+  if(!locNear()){
+    const km=Math.round(hav(HOME,[LOC.fix.lat,LOC.fix.lon])/1000);
+    if(LOC.asked) mapToast(`You're about ${km.toLocaleString('en-GB')} km from Porto, so there's no dot yet. It will appear once you land.`);
+    stopLoc(); locState(); return;
+  }
+  const m=Object.values(MAPS).find(m=>m.wrap.classList.contains('fs')) || MAPS[S.view==='plan'?'plan':'explore'];
+  if(first && LOC.asked){ LOC.follow=true; centreMe(m); }
+  else if(LOC.follow && m){ const [x,y]=mp(LOC.fix.lat,LOC.fix.lon), v=m.vb; m.vb={...v,x:x-v.w/2,y:y-v.h/2}; }
+  Object.values(MAPS).forEach(mm=>{ if(mm.vb) applyVB(mm); });
+  // refresh walking times when we've really moved
+  if(!prev || hav([prev.lat,prev.lon],[LOC.fix.lat,LOC.fix.lon])>120){ if(S.view==='explore'){ renderDetail(); } if(SHEET) $('sheetbody').innerHTML=sheetHtml(SHEET); }
+  locState();
+}
+function onLocErr(e){
+  stopLoc(); locState();
+  if(!LOC.asked) return;
+  if(e.code===1) mapToast('Location is switched off for this site. On iPhone: Settings › Privacy & Security › Location Services › Safari Websites › While Using the App, then reload.', 9000);
+  else mapToast("Couldn't find your position. Try again outside or in a minute.");
+}
+function startLoc(asked){
+  if(!('geolocation' in navigator)){ if(asked) mapToast('This browser cannot share your location.'); return; }
+  LOC.asked = LOC.asked || asked;
+  if(LOC.watch!==null){ return; }
+  LOC.watch = navigator.geolocation.watchPosition(onFix, onLocErr, {enableHighAccuracy:true, maximumAge:15000, timeout:20000});
+  locState();
+}
+function stopLoc(){ if(LOC.watch!==null){ navigator.geolocation.clearWatch(LOC.watch); LOC.watch=null; } }
+function locTap(m){
+  if(locNear()){ LOC.follow=true; centreMe(m); if(LOC.watch===null) startLoc(true); locState(); return; }
+  LOC.asked=true; startLoc(true);
+}
+// resume quietly if permission was already given on an earlier visit
+try{ if(localStorage.getItem('porto-loc')==='1' && navigator.permissions){ navigator.permissions.query({name:'geolocation'}).then(p=>{ if(p.state==='granted') startLoc(false); }).catch(()=>{}); } }catch(e){}
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') stopLoc(); else if(LOC.fix && locNear()) startLoc(false); });
+
+/* ---------- full-screen map ---------- */
+function reaspect(m){ const r=m.wrap.getBoundingClientRect(); if(!r.width||!m.vb) return; const asp=r.height/r.width; const cy=m.vb.y+m.vb.h/2; m.vb.h=m.vb.w*asp; m.vb.y=cy-m.vb.h/2; applyVB(m); }
+function setFs(m,on){
+  if(!m) return; const was=m.wrap.classList.contains('fs'); if(was===on) return;
+  m.wrap.classList.toggle('fs',on); document.documentElement.classList.toggle('mapfs',on);
+  if(on) document.documentElement.classList.add('noscroll'); else if(!SHEET && $('deck').hidden) document.documentElement.classList.remove('noscroll');
+  const b=m.wrap.querySelector('.fsbtn'); b.setAttribute('aria-label', on?'Close full screen':'Full screen map'); b.querySelector('use').setAttribute('href', on?'#i-shrink':'#i-full');
+  requestAnimationFrame(()=>reaspect(m));
+}
+function toggleFs(m){
+  if(m.wrap.classList.contains('fs')){ if(history.state && history.state.fs) history.back(); else setFs(m,false); }
+  else { history.pushState({fs:m.id}, '', location.href); setFs(m,true); }
+}
+addEventListener('popstate',e=>{ Object.values(MAPS).forEach(m=>{ if(m.wrap.classList.contains('fs') && !(e.state && e.state.fs===m.id)) setFs(m,false); }); });
+addEventListener('keydown',e=>{ if(e.key==='Escape' && !SHEET && $('deck').hidden){ const m=Object.values(MAPS).find(m=>m.wrap.classList.contains('fs')); if(m) toggleFs(m); } });
 let TILES_OK = null;
 const TURL = (z,x,y) => `https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
 function queueTiles(m){ if(m.tq) return; m.tq=requestAnimationFrame(()=>{ m.tq=0; updateTiles(m); }); }
@@ -1021,20 +1139,22 @@ function hoverPin(id,k){ const m=MAPS[id]; if(!m||m.hover===k) return; m.hover=k
 function attachPanZoom(m){
   const svg=m.svg; let drag=null, moved=false; const pts=new Map(); let pinch=null;
   const toUser=(cx,cy)=>{const r=svg.getBoundingClientRect(),v=m.vb;return [v.x+(cx-r.left)/r.width*v.w, v.y+(cy-r.top)/r.height*v.h];};
-  const zoomAt=(f,cx,cy)=>{const v=m.vb;const [ux,uy]=toUser(cx,cy);const nw=Math.min(Math.max(v.w*f,300),MMW*2.2);const ff=nw/v.w;m.vb={x:ux-(ux-v.x)*ff,y:uy-(uy-v.y)*ff,w:nw,h:v.h*ff};applyVB(m);};
+  const zoomAt=(f,cx,cy)=>{const v=m.vb;const [ux,uy]=toUser(cx,cy);const nw=Math.min(Math.max(v.w*f,150),MMW*2.2);const ff=nw/v.w;m.vb={x:ux-(ux-v.x)*ff,y:uy-(uy-v.y)*ff,w:nw,h:v.h*ff};applyVB(m);};
   svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.deltaY>0?1.15:1/1.15,e.clientX,e.clientY);},{passive:false});
   svg.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]); if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])};drag=null;return;} drag={x:e.clientX,y:e.clientY,vb:{...m.vb}};moved=false;});
   svg.addEventListener('pointermove',e=>{ if(!pts.has(e.pointerId)) return; pts.set(e.pointerId,[e.clientX,e.clientY]);
     if(pinch&&pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoomAt(pinch.d/d,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch.d=d;moved=true;return;}
     if(!drag) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y; if(!moved&&Math.hypot(dx,dy)<5) return;
-    if(!moved){ moved=true; svg.setPointerCapture(e.pointerId); svg.classList.add('drag'); }
+    if(!moved){ moved=true; svg.setPointerCapture(e.pointerId); svg.classList.add('drag'); if(LOC.follow){ LOC.follow=false; locState(); } }
     const r=svg.getBoundingClientRect(); m.vb={...drag.vb,x:drag.vb.x-dx/r.width*drag.vb.w,y:drag.vb.y-dy/r.height*drag.vb.h}; applyVB(m);});
   const end=e=>{pts.delete(e.pointerId); if(pts.size<2) pinch=null; svg.classList.remove('drag'); if(!pts.size){ const wasMoved=moved; drag=null; setTimeout(()=>moved=false,0); if(!wasMoved && e.type==='pointerup'){ const g=e.target.closest('.pin'); if(g) pinClick(m,g.dataset.pin);} } };
   svg.addEventListener('pointerup',end); svg.addEventListener('pointercancel',end);
   svg.addEventListener('pointerover',e=>{ if(e.pointerType!=='mouse') return; const g=e.target.closest('.pin'); hoverPin(m.id, g?g.dataset.pin:null); });
   svg.addEventListener('pointerleave',()=>hoverPin(m.id,null));
   svg.addEventListener('keydown',e=>{const g=e.target.closest('.pin'); if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pinClick(m,g.dataset.pin);}});
-  m.wrap.querySelector('.zoom').addEventListener('click',e=>{const b=e.target.closest('[data-z]'); if(!b) return; const r=svg.getBoundingClientRect(); if(b.dataset.z==='fit'){ fit(m,m.keys); applyVB(m); return;} zoomAt(b.dataset.z==='in'?1/1.4:1.4, r.left+r.width/2, r.top+r.height/2);});
+  m.wrap.querySelector('.fsbtn').addEventListener('click',()=>toggleFs(m));
+  m.wrap.querySelector('.locbtn').addEventListener('click',()=>locTap(m));
+  m.wrap.querySelector('.zoom').addEventListener('click',e=>{const b=e.target.closest('[data-z]'); if(!b) return; const r=svg.getBoundingClientRect(); if(b.dataset.z==='loc'){ locTap(m); return; } if(b.dataset.z==='fit'){ fit(m,m.keys); applyVB(m); return;} zoomAt(b.dataset.z==='in'?1/1.4:1.4, r.left+r.width/2, r.top+r.height/2);});
 }
 function centreOn(m,k){ const p=pos(k); if(!p) return; const v=m.vb; const r=m.svg.getBoundingClientRect(); const w=Math.min(v.w,Math.max(700,(r.width||600)*1.9)); const h=v.h*w/v.w; m.vb={x:p.x-w/2,y:p.y-h*0.55,w,h}; applyVB(m); }
 function pinClick(m,k){
