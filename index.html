@@ -413,6 +413,21 @@ html.noscroll,html.noscroll body{overflow:hidden}
 @media (max-width:760px){.mapwrap.explore .zoom{bottom:130px}}
 html.mapfs .rail,html.mapfs .tabbar,html.mapfs .bnav{visibility:hidden}
 .mapwrap.explore .maplegend{left:14px;right:auto}
+/* done */
+.prow{grid-template-columns:64px 1fr 34px}
+.dchk{width:32px;height:32px;border-radius:50%;border:2px solid #CCD3CF;display:grid;place-items:center;color:transparent;background:#fff;transition:.15s;cursor:pointer}
+.dchk svg{width:18px;height:18px}
+.dchk:hover{border-color:var(--ink);color:#C2C8C5}
+.dchk.on{background:#2E8B6A;border-color:#2E8B6A;color:#fff}
+.prow.done .pth,.prow.done .ptx>b,.prow.done .pm{opacity:.5}
+.prow.done .ptx>b{text-decoration:line-through;text-decoration-thickness:1.5px}
+.pdone{display:inline-block;margin-top:5px;font-size:11.5px;font-weight:500;color:#2E8B6A}
+.donerow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 2px}
+.donebtn{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px 8px 11px;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.donebtn svg{width:17px;height:17px}
+.donebtn.on{border-color:var(--line);color:var(--soft);font-weight:400}
+.dtxt{font-size:14px;font-weight:500;color:#2E8B6A}
+.dbadge{font-style:normal;font-size:11px;font-weight:500;background:#2E8B6A;color:#fff;border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:2px}
 /* family voting */
 .av{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-size:9.5px;font-weight:600;font-style:normal;border:2px solid #fff;background:#EEF1EF;color:#A5ACA8;flex:none}
 .fam{display:inline-flex;align-items:center}
@@ -759,7 +774,7 @@ const BOOK = [
 
 /* ---------- tips ---------- */
 const TIPS = [
-  ['Use it like an app',['On iPhone, open the site in Safari, tap Share, then Add to Home Screen. It then opens full screen like an app.','Tap any place for details, directions, booking links and votes. Swipe the details down to close them.','Quick vote (in Explore or Our list) is the fastest way to give your yes, maybe or no.','Got an idea that isn\'t here? Add it under Family ideas in Our list.','On the maps, the arrow button shows where you are (allow location when asked) and walking times then count from you. The corner button opens the map full screen.']],
+  ['Use it like an app',['On iPhone, open the site in Safari, tap Share, then Add to Home Screen. It then opens full screen like an app.','Tap any place for details, directions, booking links and votes. Swipe the details down to close them.','Quick vote (in Explore or Our list) is the fastest way to give your yes, maybe or no.','Got an idea that isn\'t here? Add it under Family ideas in Our list.','Tick the circle next to each stop in the day plan once it\'s done. Everyone sees it, and done places turn grey on the map.','On the maps, the arrow button shows where you are (allow location when asked) and walking times then count from you. The corner button opens the map full screen.']],
   ['Getting around',['The centre is walkable, but the hills slow you down: plan fewer things per day than you think.','Bolt is often slightly cheaper than Uber: check both apps before each ride.','Rides cost more late at night.','Metro: each person taps their own ticket or bank card, every journey.','Tram 1 doesn\'t take Andante: pay the driver €6.']],
   ['Weather',['December usually brings some rain: pack a small umbrella and shoes with grip, as wet cobbles are slippery.','Forecast for us: dry and cloudy 22 to 24, sunny 25 and 26. Keep the river and viewpoints for the sunny days.','If it rains, use the "Rain-proof" filter in Ideas.']],
   ['Money savers',['The Livraria Lello ticket counts towards a Lello Editions book, so buy one there.','Eat a street or two back from the Ribeira quay: the same dishes cost less.','Bread, olives and butter put on the table are charged if you eat them: send them back if you don\'t want them.','Tipping isn\'t expected; round up or leave 5 to 10% for good service.','Gazela prefers cash; carry some euros.']],
@@ -966,9 +981,10 @@ const CENTRE = ['ribeira','lello','se','morro','cordoaria','bolhao','santoAntoni
 function pinSvg(k, n, selected){
   const p = pos(k); if(!p||p.off) return ''; const x = A[k];
   const voted = tally(k).y>=2;
-  const core = n ? `<circle r="14" fill="#141414" stroke="#fff" stroke-width="2.5"/><text y="5" text-anchor="middle" class="pnum">${n}</text>`
+  let core = n ? `<circle r="14" fill="#141414" stroke="#fff" stroke-width="2.5"/><text y="5" text-anchor="middle" class="pnum">${n}</text>`
     : selected ? `<circle class="halo" r="26" fill="#F0A21B" fill-opacity=".28"/><circle r="11" fill="#F0A21B"/><circle r="5" fill="#141414"/>`
     : `<circle class="halo" r="19" fill="#F0A21B" fill-opacity="${voted?'.45':'.22'}"/><circle r="7" fill="${voted?'#141414':'#F0A21B'}" stroke="#fff" stroke-width="2"/>`;
+  if(DONE[k]){ core = n ? core.replace('fill="#141414"','fill="#8A918D"') : selected ? core : '<circle r="9" fill="#8A918D" stroke="#fff" stroke-width="2"/><path d="M-3.6 .2l2.4 2.4 4.6-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'; }
   const lx = n?20:selected?16:13;
   return `<g class="pin" data-pin="${k}" tabindex="0" role="button" aria-label="${esc(x.n)}" data-x="${p.x}" data-y="${p.y}" transform="translate(${p.x} ${p.y})">${core}<text class="plab" x="${lx}" y="5" data-w="${shortName(x.n).length*7.4+6}">${esc(shortName(x.n))}</text>${p.off&&p.label?`<text y="34" text-anchor="middle" class="poff">${esc(p.label)}</text>`:''}</g>`;
 }
@@ -1174,12 +1190,13 @@ function renderDays(){
 function mini(k){
   const x=A[k], travel=x.cat==='travel', w=walkMin(k);
   const sub=[x.t, travel?x.pt:priceTxt(x), (!travel&&w!==null&&w<=35)?`${w} min walk`:''].filter(Boolean);
-  return `<button type="button" class="prow${travel?' travel':''}" data-open="${k}" data-stop="${k}" data-hk="${k}" data-hm="plan"><span class="pth">${photo(k,false)}</span><span class="ptx"><b>${esc(x.n)}</b><span class="pm">${esc(sub.join(' · '))}</span>${travel&&x.tips&&x.tips[0]?`<span class="pt2">${esc(x.tips[0])}</span>`:''}${!travel?`<span class="pf">${famHtml(k)}${x.x?`<span class="px">${esc(x.x)}</span>`:''}${x.bk===2?'<span class="px warn">Book ahead</span>':''}</span>`:''}</span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button>`;
+  const dn=DONE[k];
+  return `<button type="button" class="prow${travel?' travel':''}${dn?' done':''}" data-open="${k}" data-stop="${k}" data-hk="${k}" data-hm="plan"><span class="pth">${photo(k,false)}</span><span class="ptx"><b>${esc(x.n)}</b><span class="pm">${esc(sub.join(' · '))}</span>${travel&&x.tips&&x.tips[0]?`<span class="pt2">${esc(x.tips[0])}</span>`:''}${!travel?`<span class="pf">${famHtml(k)}${x.x?`<span class="px">${esc(x.x)}</span>`:''}${x.bk===2&&!dn?'<span class="px warn">Book ahead</span>':''}</span>`:''}${dn?`<span class="pdone">Done · ${esc(dn.by)}</span>`:''}</span><span class="dchk${dn?' on':''}" role="checkbox" aria-checked="${dn?'true':'false'}" aria-label="Mark ${esc(x.n)} as done" tabindex="0" data-done="${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`;
 }
 const voteHtml = k => `<div class="vote" role="group" aria-label="${S.me?esc(S.me)+'\'s':'Your'} vote on ${esc((A[k]||UIDEAS[k]||{n:''}).n)}">${[['y','Yes'],['m','Maybe'],['n','No']].map(([c,l])=>`<button type="button" data-k="${k}" data-v="${c}" aria-pressed="${S.vote[k]===c}">${l}</button>`).join('')}</div>`;
 function nextUp(d){
   if(d.id!==TODAYID) return '';
-  const i=d.slots.findIndex(s=>s[0]>=NOW.hm); if(i<0) return '';
+  const i=d.slots.findIndex((s,ix)=>s[0]>=NOW.hm && !DONE[chosen(d,ix,s[2])]); if(i<0) return '';
   const [when,label,opts]=d.slots[i]; const k=chosen(d,i,opts);
   return `<button type="button" class="nextup" data-open="${k}"><small>Next up · ${esc(when)} ${esc(label)}</small><b>${esc(A[k].n)}</b><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button>`;
 }
@@ -1250,7 +1267,7 @@ function renderResults(){
   $('countsub').textContent = Q ? `matching “${Q}”` : (S.f.cat!=='all'? catName(S.f.cat).toLowerCase() : 'to choose from');
   $('catnote').innerHTML = NOTES[S.f.cat]?`<p class="catnote note">${esc(NOTES[S.f.cat])}</p>`:'';
   const vc={y:'#141414',m:'#F0A21B',n:'#C9D0CC'};
-  $('results').innerHTML = ks.map(k=>{const x=A[k];return `<button type="button" class="panel rc" data-sel="${k}" data-hk="${k}" data-hm="explore" aria-current="${k===S.sel}">${photo(k,false)}<span class="tx"><h3>${esc(x.n)}</h3><span class="row"><span>${esc(catName(x.cat))}</span><span>${esc(priceTxt(x))}</span></span>${walkMin(k)!==null&&walkMin(k)<=35?`<span class="row"><span>${walkMin(k)} min walk</span></span>`:''}<span class="row" style="margin-top:4px">${stars(x.st,false)||'<span></span>'}${famHtml(k)}</span></span></button>`;}).join('') || '<p>Nothing matches these filters.</p>';
+  $('results').innerHTML = ks.map(k=>{const x=A[k];return `<button type="button" class="panel rc" data-sel="${k}" data-hk="${k}" data-hm="explore" aria-current="${k===S.sel}">${photo(k,false)}<span class="tx"><h3>${DONE[k]?'<em class="dbadge">✓ Done</em>':''}${esc(x.n)}</h3><span class="row"><span>${esc(catName(x.cat))}</span><span>${esc(priceTxt(x))}</span></span>${walkMin(k)!==null&&walkMin(k)<=35?`<span class="row"><span>${walkMin(k)} min walk</span></span>`:''}<span class="row" style="margin-top:4px">${stars(x.st,false)||'<span></span>'}${famHtml(k)}</span></span></button>`;}).join('') || '<p>Nothing matches these filters.</p>';
 }
 function markResult(){ document.querySelectorAll('#results [data-sel]').forEach(b=>b.setAttribute('aria-current',b.dataset.sel===S.sel)); }
 function renderExplore(refit=true){ renderFilters(); renderResults(); drawExploreMap(refit); renderDetail(); }
@@ -1272,7 +1289,7 @@ function renderList(){
   const fav = voted.filter(k=>tally(k).y>=3||(tally(k).y>=2&&tally(k).n===0)).sort((a,b)=>score(b)-score(a));
   const some = voted.filter(k=>!fav.includes(k)&&score(k)>0).sort((a,b)=>score(b)-score(a));
   const out = voted.filter(k=>score(k)<=0&&tally(k).y===0).sort((a,b)=>score(a)-score(b));
-  $('listsub').textContent = `${fav.length} favourites so far`;
+  { const nd=Object.keys(DONE).length; $('listsub').textContent = `${fav.length} favourites so far` + (nd?` · ${nd} done`:''); }
   renderIdeas();
   const left = S.me ? IDEA_KEYS.filter(k=>!S.vote[k]).length : IDEA_KEYS.length;
   $('copyarea').innerHTML = left ? `<button type="button" class="deckcta" data-deck="1"><svg aria-hidden="true"><use href="#i-cards"/></svg><span><b>Quick vote</b><small>${left} ideas you haven't voted on yet. Swipe right for yes, left for no.</small></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button>` : '';
@@ -1285,6 +1302,38 @@ function renderList(){
 function renderTips(){ $('tipbox').innerHTML = TIPS.map(([h,l],i)=>`<div class="panel"><div class="phead"><svg><use href="#i-bulb"/></svg><h3>${esc(h)}</h3></div><ul>${l.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`).join(''); }
 
 /* ---------- family ideas ---------- */
+let DONE = {};
+try{ DONE=JSON.parse(localStorage.getItem('porto-done')||'{}')||{}; }catch(e){}
+const cacheDone = () => { try{ localStorage.setItem('porto-done',JSON.stringify(DONE)); }catch(e){} };
+const DURL = p => `https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/porto-done${p||''}?key=${FB.apiKey}`;
+const doneWhen = at => { try{ return new Date(at).toLocaleString('en-GB',{timeZone:'Europe/Lisbon',weekday:'short',hour:'2-digit',minute:'2-digit'}); }catch(e){ return ''; } };
+async function pullDone(){
+  if(!FB) return;
+  try{
+    const r=await fetch(DURL('')+'&pageSize=300'); if(!r.ok) throw new Error(r.status);
+    const d=await r.json(); const o={};
+    (d.documents||[]).forEach(doc=>{ const k=doc.name.split('/').pop(), f=doc.fields||{}; if(A[k]) o[k]={by:(f.by&&f.by.stringValue)||'',at:(f.at&&f.at.timestampValue)||''}; });
+    if(JSON.stringify(o)!==JSON.stringify(DONE)){ DONE=o; cacheDone(); refreshDone(); }
+  }catch(e){}
+}
+async function toggleDone(k){
+  if(!A[k]) return;
+  if(!S.me){ openPicker(); return; }
+  const was=!!DONE[k];
+  if(was) delete DONE[k]; else DONE[k]={by:S.me,at:new Date().toISOString()};
+  cacheDone(); refreshDone();
+  try{ if(navigator.vibrate) navigator.vibrate(12); }catch(e){}
+  if(FB){ try{
+    if(was) await fetch(DURL('/'+k),{method:'DELETE'});
+    else await fetch(DURL('/'+k),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{by:{stringValue:S.me},at:{timestampValue:DONE[k].at}}})});
+  }catch(e){} }
+}
+function refreshDone(){
+  const y=scrollY;
+  if(S.view==='plan') renderPlan(false); else if(S.view==='explore') renderExplore(false); else show(S.view,{refit:false});
+  scrollTo(0,y);
+  if(SHEET){ const c=document.querySelector('.sheet-card'), sc=c.scrollTop; $('sheetbody').innerHTML=sheetHtml(SHEET); c.scrollTop=sc; }
+}
 let UIDEAS = {};
 try{ const c=JSON.parse(localStorage.getItem('porto-ideas')||'null'); if(c) UIDEAS=c; }catch(e){}
 const cacheIdeas = () => { try{ localStorage.setItem('porto-ideas',JSON.stringify(UIDEAS)); }catch(e){} };
@@ -1292,7 +1341,7 @@ const IURL = p => `https://firestore.googleapis.com/v1/projects/${FB.projectId}/
 async function pullIdeas(){
   if(!FB) return;
   try{
-    const r=await fetch(IURL('')); if(!r.ok) throw new Error(r.status);
+    const r=await fetch(IURL('')+'&pageSize=300'); if(!r.ok) throw new Error(r.status);
     const d=await r.json(); const o={};
     (d.documents||[]).forEach(doc=>{ const id=doc.name.split('/').pop(), f=doc.fields||{}; o['u_'+id]={n:(f.t&&f.t.stringValue)||'',note:(f.note&&f.note.stringValue)||'',by:(f.by&&f.by.stringValue)||'',at:(f.at&&f.at.timestampValue)||''}; });
     const ch=JSON.stringify(o)!==JSON.stringify(UIDEAS); UIDEAS=o; cacheIdeas(); if(ch&&S.view==='list') renderIdeas();
@@ -1336,6 +1385,7 @@ function sheetHtml(k){
     <div class="sh-tags"><span class="tag cat">${esc(catName(x.cat))}</span>${x.x?`<span class="tag">${esc(x.x)}</span>`:''}${(x.warn||[]).map(v=>`<span class="tag warn">${esc(v)}</span>`).join('')}</div>
     <h2>${esc(x.n)}</h2>
     <div class="sh-sub">${travel?'':stars(x.st)}${w!==null?`<span class="walk"><svg aria-hidden="true"><use href="#i-walk"/></svg>${esc(walkTxt(k))}</span>`:''}</div>
+    <div class="donerow">${DONE[k]?`<span class="dtxt">Done · ticked by ${esc(DONE[k].by)}${DONE[k].at?', '+esc(doneWhen(DONE[k].at)):''}</span>`:''}<button type="button" class="donebtn${DONE[k]?' on':''}" data-done="${k}" aria-pressed="${DONE[k]?'true':'false'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${DONE[k]?'Undo':'Mark as done'}</button></div>
     ${acts.length?`<div class="qas">${acts.join('')}</div>`:''}
     ${x.desc?`<p class="d">${esc(x.desc)}</p>`:''}
     <div class="tiles">${tiles.map(([ic,a,v])=>`<div class="tile"><i><svg aria-hidden="true"><use href="#${ic}"/></svg></i><small>${a}</small><b>${esc(v)}</b></div>`).join('')}</div>
@@ -1376,7 +1426,7 @@ function closeSheet(fromRoute){
 let DECK=[];
 function openDeck(){
   if(!S.me){ openPicker(); return; }
-  DECK=IDEA_KEYS.filter(k=>!S.vote[k]).sort((a,b)=>(A[b].st||0)-(A[a].st||0));
+  DECK=IDEA_KEYS.filter(k=>!S.vote[k]&&!DONE[k]).sort((a,b)=>(A[b].st||0)-(A[a].st||0));
   $('deck').hidden=false; document.documentElement.classList.add('noscroll'); renderDeck();
 }
 function closeDeck(){ $('deck').hidden=true; if(!SHEET) document.documentElement.classList.remove('noscroll'); show(S.view,{refit:false}); }
@@ -1438,6 +1488,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-deckclose]')){ closeDeck(); return; }
   if(e.target.closest('[data-deck]')){ openDeck(); return; }
   const dv=e.target.closest('[data-dv]'); if(dv){ deckVote(dv.dataset.dv); return; }
+  const dn=e.target.closest('[data-done]'); if(dn){ e.preventDefault(); e.stopPropagation(); toggleDone(dn.dataset.done); return; }
   const op=e.target.closest('[data-open]'); if(op){ const k=op.dataset.open; if(S.view==='explore'&&LL[k]){ S.sel=k; save(); markResult(); drawExploreMap(false); } openSheet(k); return; }
   const o=e.target.closest('[data-o]'); if(o){S.pick[o.dataset.s]=o.dataset.o; save(); renderPlan(false); return;}
   if(e.target.closest('[data-pick]')){ openPicker(); return; }
@@ -1462,6 +1513,7 @@ function snap(){ try{ window.claude?.hot?.snapshot?.(()=>S); }catch(e){} }
 $('wxtop').innerHTML = `<svg aria-hidden="true"><use href="#i-sun"/></svg>Dry all week · sunny 25th and 26th`;
 hero();
 document.addEventListener('submit',e=>{ if(e.target.id!=='ideaform') return; e.preventDefault(); if(!S.me){ openPicker(); return; } const f=e.target, ti=f.t.value.trim(); if(!ti) return; addIdea(ti, f.note.value.trim()); f.reset(); f.hidden=true; });
+addEventListener('keydown',e=>{ const dc=e.target.closest&&e.target.closest('.dchk'); if(dc&&(e.key===' '||e.key==='Enter')){ e.preventDefault(); toggleDone(dc.dataset.done); } });
 addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(SHEET) closeSheet(); else if(!$('deck').hidden) closeDeck(); } });
 if(matchMedia('(hover:hover)').matches){
   document.addEventListener('mouseover',e=>{ const c=e.target.closest('[data-hk]'); if(c) hoverPin(c.dataset.hm,c.dataset.hk); });
@@ -1471,7 +1523,7 @@ if(matchMedia('(hover:hover)').matches){
 $('who').addEventListener('click',openPicker);
 $('pickme').addEventListener('click',e=>{ const b=e.target.closest('[data-me]'); if(b){ if(b.dataset.me) setMe(b.dataset.me); else $('pickme').hidden=true; } else if(e.target.id==='pickme'&&S.me) $('pickme').hidden=true; });
 setSync();
-if(FB){ pullVotes(); pullIdeas(); setInterval(()=>{ if(document.visibilityState==='visible'){ pullVotes(); pullIdeas(); } },20000); addEventListener('focus',()=>{ pullVotes(); pullIdeas(); }); }
+if(FB){ pullVotes(); pullIdeas(); pullDone(); setInterval(()=>{ if(document.visibilityState==='visible'){ pullVotes(); pullIdeas(); pullDone(); } },20000); addEventListener('focus',()=>{ pullVotes(); pullIdeas(); pullDone(); }); }
 const start = data => { if(data && data.vote) S = {...S,...data,f:{...S.f,...(data.f||{})}}; try{ if(TODAYID && !sessionStorage.getItem('dayPicked')) S.day=TODAYID; }catch(e){} if(S.me&&VOTES[S.me]){ Object.assign(VOTES[S.me],S.vote); S.vote=VOTES[S.me]; } if(S.view==='ideas') S.view='explore'; route(); setSync(); if(!S.me) openPicker(); };
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 
