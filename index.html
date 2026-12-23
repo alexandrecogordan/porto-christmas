@@ -413,6 +413,68 @@ html.noscroll,html.noscroll body{overflow:hidden}
 @media (max-width:760px){.mapwrap.explore .zoom{bottom:130px}}
 html.mapfs .rail,html.mapfs .tabbar,html.mapfs .bnav{visibility:hidden}
 .mapwrap.explore .maplegend{left:14px;right:auto}
+/* trip guide */
+.nextup small,.nextup b{grid-column:1}
+.nextup .chev{grid-column:2;grid-row:1 / span 2}
+.guide{position:fixed;inset:0;z-index:92;background:var(--bg);display:flex;flex-direction:column}
+.guide[hidden]{display:none}
+.gtop{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.gtop b{display:block;font-size:19px;font-weight:600;line-height:1.1}
+.gtop small{color:var(--soft);font-size:13px}
+.gback{width:40px;height:40px;border-radius:50%;border:0;background:#fff;box-shadow:var(--sh);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.gback svg{width:18px;height:18px;transform:rotate(180deg)}
+.guidebody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px 16px calc(30px + env(safe-area-inset-bottom));max-width:760px;width:100%;margin:0 auto;box-sizing:border-box}
+.ghero{border-radius:20px;overflow:hidden;height:190px}
+.ghero .ph{height:100%}
+.gintro{font-size:15.5px;line-height:1.5;margin:14px 2px 10px}
+.gfacts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.gfacts span{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:7px 12px;font-size:13.5px;box-shadow:var(--sh)}
+.gfacts svg{width:16px;height:16px}
+.gcard{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:16px;margin:0 0 14px}
+.gcard.flush{padding:16px 0 0;overflow:hidden}
+.gcard.flush h2{padding:0 16px}
+.gcard h2{font-size:18px;font-weight:600;margin:0 0 10px}
+.gcard h2 small{font-weight:400;color:var(--soft);font-size:13px;margin-left:6px}
+.gtrains{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gtrains h4{font-size:12.5px;font-weight:500;color:var(--soft);margin:0 0 6px}
+.gtrains ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.gtrains li{display:flex;align-items:baseline;gap:8px;font-size:14px;background:var(--soft-card);border-radius:10px;padding:7px 10px}
+.gtrains li b{font-size:16px;font-weight:600}
+.gtrains li span{color:var(--soft);font-size:12.5px}
+.gtrains li.first{background:var(--ink);color:#fff}
+.gtrains li.first span{color:#cfd3d1}
+.gtrains li.none{color:var(--soft)}
+.gsmall{font-size:12.5px;color:var(--soft);margin:10px 0 0;line-height:1.45}
+.gsmall.pad{padding:0 16px;margin:-4px 0 10px}
+.gsmall a{color:inherit}
+.mapwrap.trip{height:380px;border-radius:0;box-shadow:none}
+.gstops{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+.gstop{display:grid;grid-template-columns:34px 1fr;gap:12px;background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:14px;cursor:pointer;transition:box-shadow .2s}
+.gstop.on{box-shadow:0 0 0 2px var(--ink),var(--sh)}
+.gnum{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px}
+.gstop.done .gnum{background:#8A918D}
+.gstop.done h3{text-decoration:line-through;opacity:.6}
+.gtx small{color:var(--soft);font-size:12.5px}
+.gtx h3{font-size:16.5px;font-weight:600;margin:1px 0 4px}
+.gtx p{margin:0 0 6px;font-size:14.5px;line-height:1.45}
+.gtx .gtip{color:var(--soft);font-size:13.5px}
+.gact{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.gact .qa{font-size:13px}
+.donebtn.sm{padding:6px 12px 6px 9px;font-size:13px}
+.gfood,.ggood{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.gfood a{display:block;text-decoration:none;color:inherit;background:var(--soft-card);border-radius:12px;padding:10px 12px}
+.gfood b{display:block;font-weight:600;font-size:15px}
+.gfood span{font-size:13.5px;color:var(--soft)}
+.ggood li{font-size:14.5px;line-height:1.45;padding-left:16px;position:relative}
+.ggood li:before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.guidecard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:var(--ink);color:#fff;border-radius:18px;padding:14px 16px;margin:12px 0;cursor:pointer;font:inherit}
+.guidecard>svg:first-child{width:22px;height:22px;flex:none}
+.guidecard span{flex:1}
+.guidecard b{display:block;font-size:16px;font-weight:600}
+.guidecard small{display:block;color:#cfd3d1;font-size:13px}
+.guidecard .chev{color:#cfd3d1}
+.guidecard.insheet{margin:14px 0 4px}
+@media (min-width:900px){.mapwrap.trip{height:440px}}
 /* done */
 .prow{grid-template-columns:64px 1fr 34px}
 .dchk{width:32px;height:32px;border-radius:50%;border:2px solid #CCD3CF;display:grid;place-items:center;color:transparent;background:#fff;transition:.15s;cursor:pointer}
@@ -550,6 +612,7 @@ html.mapfs .rail,html.mapfs .tabbar,html.mapfs .bnav{visibility:hidden}
   </defs>
 </svg>
 
+<div class="guide" id="guide" hidden role="dialog" aria-modal="true" aria-labelledby="guidettl"><div class="gtop"><button type="button" class="gback" data-gclose aria-label="Back"><svg aria-hidden="true"><use href="#i-chev"/></svg></button><div><b id="guidettl"></b><small id="guidesub"></small></div></div><div class="guidebody" id="guidebody"></div></div>
 <div class="sheet" id="sheet" hidden><div class="sheet-bg" data-close="1"></div><div class="sheet-card" role="dialog" aria-modal="true" aria-label="Place details"><div class="grab" aria-hidden="true"></div><button type="button" class="x" data-close="1" aria-label="Close">×</button><div id="sheetbody"></div></div></div>
 <div class="deck" id="deck" hidden role="dialog" aria-modal="true" aria-label="Quick vote"><div class="deck-top"><button type="button" class="chip" data-deckclose="1">Done</button><span id="deckcount"></span><span id="deckwho"></span></div><div class="deck-stage" id="deckstage"></div><div class="deck-btns"><button type="button" data-dv="n" aria-label="No">✕</button><button type="button" data-dv="m" aria-label="Maybe">?</button><button type="button" data-dv="y" aria-label="Yes">✓</button></div><p class="deck-hint">Swipe right for yes, left for no, up for maybe</p></div>
 <div class="pickme" id="pickme" hidden><div class="pk panel" role="dialog" aria-modal="true" aria-label="Who is voting?"></div></div>
@@ -799,7 +862,7 @@ const OX = mxx(B.w), OY = myy(B.n);
 const mp = (lat,lon) => [mxx(lon)-OX, myy(lat)-OY];
 const MMW = mxx(B.e)-OX, MMH = myy(B.s)-OY;
 const BSX = (WORLD/360)/KX, BSY = (WORLD/360)/Math.cos(41.146*Math.PI/180)/KY;
-const pos = k => { const l = k==='home' ? HOME : LL[k]; if(!l) return null; let [x,y] = mp(l[0],l[1]); const off = x<50||x>MMW-50||y<50||y>MMH-50; x=Math.max(80,Math.min(MMW-80,x)); y=Math.max(100,Math.min(MMH-80,y)); return {x,y,off,label:l[2]}; };
+const pos = k => { if(typeof GST!=='undefined' && GST[k]){ const [x,y]=mp(GST[k].ll[0],GST[k].ll[1]); return {x,y,off:false}; } const l = k==='home' ? HOME : LL[k]; if(!l) return null; let [x,y] = mp(l[0],l[1]); const off = x<50||x>MMW-50||y<50||y>MMH-50; x=Math.max(80,Math.min(MMW-80,x)); y=Math.max(100,Math.min(MMH-80,y)); return {x,y,off,label:l[2]}; };
 
 const HOME = [41.1454,-8.6140];
 const COL = {sights:'#1E4FA0',churches:'#7B2340',views:'#2C7A74',markets:'#E3A93B',shows:'#C8553D',exp:'#5B86C5',walks:'#5E8C3A',food:'#D9772B',xmas:'#B3303A',trips:'#3B3F8F',home:'#8A6A4F',travel:'#6B5444'};
@@ -863,10 +926,10 @@ const BUSY = {
   gaia:{h:[0,0,1,1,2,2,2,2,2,2,2,1,1],best:'Afternoon, then cross back at sunset'}
 };
 const hav = (a,b) => { const R=6371000, r=Math.PI/180, dLa=(b[0]-a[0])*r, dLo=(b[1]-a[1])*r; const s=Math.sin(dLa/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(s)); };
-const ORIGIN = () => (typeof locNear==='function' && locNear()) ? [LOC.fix.lat,LOC.fix.lon] : HOME;
+const ORIGIN = () => (typeof locNearPorto==='function' && locNearPorto()) ? [LOC.fix.lat,LOC.fix.lon] : HOME;
 const walkMin = k => { const l=LL[k]; if(!l) return null; return Math.max(1, Math.round(hav(ORIGIN(),l)*1.35/75)); };
-const walkTxt = k => { const w=walkMin(k); if(w===null) return ''; const fr = locNear() ? 'from you' : 'from the flat'; return w>35 ? 'Metro or taxi '+fr : `${w} min walk ${fr}`; };
-const DIR = (q,w) => 'https://www.google.com/maps/dir/?api=1' + (locNear() ? '' : '&origin=' + encodeURIComponent(FLAT)) + '&destination=' + encodeURIComponent(q) + '&travelmode=' + (w!==null&&w>35?'transit':'walking');
+const walkTxt = k => { const w=walkMin(k); if(w===null) return ''; const fr = locNearPorto() ? 'from you' : 'from the flat'; return w>35 ? 'Metro or taxi '+fr : `${w} min walk ${fr}`; };
+const DIR = (q,w) => 'https://www.google.com/maps/dir/?api=1' + (locNearPorto() ? '' : '&origin=' + encodeURIComponent(FLAT)) + '&destination=' + encodeURIComponent(q) + '&travelmode=' + (w!==null&&w>35?'transit':'walking');
 const lisbon = () => { const f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()); const g=t=>f.find(p=>p.type===t).value; return {date:`${g('year')}-${g('month')}-${g('day')}`, hm:`${g('hour')}:${g('minute')}`, h:+g('hour')}; };
 const NOW = lisbon();
 const TODAYID = NOW.date.startsWith('2026-12-') && D.some(d=>d.id===NOW.date.slice(8)) ? NOW.date.slice(8) : null;
@@ -979,9 +1042,9 @@ function baseMap(){
 const MAPS = {};
 const CENTRE = ['ribeira','lello','se','morro','cordoaria','bolhao','santoAntonio'];
 function pinSvg(k, n, selected){
-  const p = pos(k); if(!p||p.off) return ''; const x = A[k];
+  const p = pos(k); if(!p||p.off) return ''; const x = A[k] || GST[k];
   const voted = tally(k).y>=2;
-  let core = n ? `<circle r="14" fill="#141414" stroke="#fff" stroke-width="2.5"/><text y="5" text-anchor="middle" class="pnum">${n}</text>`
+  let core = n ? (selected?'<circle class="halo" r="25" fill="#F0A21B" fill-opacity=".5"/>':'') + `<circle r="14" fill="#141414" stroke="#fff" stroke-width="2.5"/><text y="5" text-anchor="middle" class="pnum">${n}</text>`
     : selected ? `<circle class="halo" r="26" fill="#F0A21B" fill-opacity=".28"/><circle r="11" fill="#F0A21B"/><circle r="5" fill="#141414"/>`
     : `<circle class="halo" r="19" fill="#F0A21B" fill-opacity="${voted?'.45':'.22'}"/><circle r="7" fill="${voted?'#141414':'#F0A21B'}" stroke="#fff" stroke-width="2"/>`;
   if(DONE[k]){ core = n ? core.replace('fill="#141414"','fill="#8A918D"') : selected ? core : '<circle r="9" fill="#8A918D" stroke="#fff" stroke-width="2"/><path d="M-3.6 .2l2.4 2.4 4.6-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'; }
@@ -999,7 +1062,7 @@ function drawMap(id, keys, opts={}){
   }
   m.keys = keys; m.sel = opts.sel||null; m.numbered = !!opts.numbered;
   const order = keys.filter(k=>k!==m.sel).concat(m.sel&&keys.includes(m.sel)?[m.sel]:[]);
-  m.svg.querySelector('.pins').innerHTML = order.map(k=>pinSvg(k, opts.numbered?opts.numbered[k]:0, k===m.sel)).join('') + homeSvg();
+  m.svg.querySelector('.pins').innerHTML = order.map(k=>pinSvg(k, opts.numbered?opts.numbered[k]:0, k===m.sel)).join('') + (id==='trip'?'':homeSvg());
   const rd = opts.route && opts.route.length>1 ? 'M'+opts.route.map(k=>{const p=pos(k);return p.x.toFixed(0)+' '+p.y.toFixed(0);}).join(' L') : '';
   m.svg.querySelectorAll('.route').forEach(r=>{ r.setAttribute('d',rd); r.setAttribute('vector-effect','non-scaling-stroke'); });
   if(!m.vb || opts.refit) fit(m, opts.fitKeys||(keys.length>12?CENTRE:keys.concat(['home'])));
@@ -1027,7 +1090,7 @@ function applyVB(m){
 }
 const shortName = n => { let s=n.split(/[:(]/)[0].trim(); return s.length>24 ? s.slice(0,23).trim()+'…' : s; };
 function labelPins(m){
-  const k=m.k||1, zin = k <= (m.id==='plan'?2.2:1.15);
+  const k=m.k||1, zin = k <= (m.id==='plan'?2.2:m.id==='trip'?4:1.15);
   m.svg.classList.toggle('zin', zin); if(!zin) return;
   const v=m.vb, boxes=[], gs=[...m.svg.querySelectorAll('.pin:not(.home)')];
   const prio = g => (g.dataset.pin===m.sel?100:0) + (A[g.dataset.pin]&&A[g.dataset.pin].st||0);
@@ -1043,7 +1106,9 @@ function labelPins(m){
 /* ---------- where am I ---------- */
 const LOC = {watch:null, fix:null, follow:false, asked:false};
 const NEAR_M = 15000;
-const locNear = () => LOC.fix && (Date.now()-LOC.fix.t) < 15*60*1000 && hav(HOME,[LOC.fix.lat,LOC.fix.lon]) < NEAR_M;
+const PLACES_NEAR = [HOME, [41.4431,-8.2939]];
+const locNear = () => LOC.fix && (Date.now()-LOC.fix.t) < 15*60*1000 && PLACES_NEAR.some(p=>hav(p,[LOC.fix.lat,LOC.fix.lon]) < NEAR_M);
+const locNearPorto = () => LOC.fix && (Date.now()-LOC.fix.t) < 15*60*1000 && hav(HOME,[LOC.fix.lat,LOC.fix.lon]) < NEAR_M;
 const mpm = lat => WORLD/(40075016.686*Math.cos(lat*Math.PI/180));
 function placeMe(m){
   const g=m.svg.querySelector('.me'); if(!g) return;
@@ -1069,12 +1134,12 @@ function onFix(p){
     if(LOC.asked) mapToast(`You're about ${km.toLocaleString('en-GB')} km from Porto, so there's no dot yet. It will appear once you land.`);
     stopLoc(); locState(); return;
   }
-  const m=Object.values(MAPS).find(m=>m.wrap.classList.contains('fs')) || MAPS[S.view==='plan'?'plan':'explore'];
+  const m=Object.values(MAPS).find(m=>m.wrap.classList.contains('fs')) || (GUIDE&&MAPS.trip) || MAPS[S.view==='plan'?'plan':'explore'];
   if(first && LOC.asked){ LOC.follow=true; centreMe(m); }
   else if(LOC.follow && m){ const [x,y]=mp(LOC.fix.lat,LOC.fix.lon), v=m.vb; m.vb={...v,x:x-v.w/2,y:y-v.h/2}; }
   Object.values(MAPS).forEach(mm=>{ if(mm.vb) applyVB(mm); });
   // refresh walking times when we've really moved
-  if(!prev || hav([prev.lat,prev.lon],[LOC.fix.lat,LOC.fix.lon])>120){ if(S.view==='explore'){ renderDetail(); } if(SHEET) $('sheetbody').innerHTML=sheetHtml(SHEET); }
+  if(!prev || hav([prev.lat,prev.lon],[LOC.fix.lat,LOC.fix.lon])>120){ if(S.view==='explore' && locNearPorto()){ renderDetail(); } if(SHEET) $('sheetbody').innerHTML=sheetHtml(SHEET); }
   locState();
 }
 function onLocErr(e){
@@ -1112,6 +1177,7 @@ function toggleFs(m){
   if(m.wrap.classList.contains('fs')){ if(history.state && history.state.fs) history.back(); else setFs(m,false); }
   else { history.pushState({fs:m.id}, '', location.href); setFs(m,true); }
 }
+addEventListener('keydown',e=>{ if(e.key!=='Escape') return; const fm=Object.values(MAPS).find(m=>m.wrap.classList.contains('fs')); if(fm){ toggleFs(fm); e.stopImmediatePropagation(); return; } if(GUIDE){ closeGuide(); e.stopImmediatePropagation(); } }, true);
 addEventListener('popstate',e=>{ Object.values(MAPS).forEach(m=>{ if(m.wrap.classList.contains('fs') && !(e.state && e.state.fs===m.id)) setFs(m,false); }); });
 addEventListener('keydown',e=>{ if(e.key==='Escape' && !SHEET && $('deck').hidden){ const m=Object.values(MAPS).find(m=>m.wrap.classList.contains('fs')); if(m) toggleFs(m); } });
 let TILES_OK = null;
@@ -1174,6 +1240,7 @@ function attachPanZoom(m){
 }
 function centreOn(m,k){ const p=pos(k); if(!p) return; const v=m.vb; const r=m.svg.getBoundingClientRect(); const w=Math.min(v.w,Math.max(700,(r.width||600)*1.9)); const h=v.h*w/v.w; m.vb={x:p.x-w/2,y:p.y-h*0.55,w,h}; applyVB(m); }
 function pinClick(m,k){
+  if(m.id==='trip'){ if(k!=='home') focusStop(k,true); return; }
   if(k==='home'){ window.open(M('Rua de Trás 31, 4050-615 Porto'),'_blank','noopener'); return; }
   if(m.id==='explore'){ if(S.sel===k){ openSheet(k); return; } S.sel=k; save(); renderDetail(); drawExploreMap(false); markResult(); }
   else { openSheet(k); }
@@ -1204,7 +1271,7 @@ function renderPlan(refit=true){
   renderDays();
   const d = D.find(x=>x.id===S.day)||D[0], c = cost(d);
   $('dayhead').innerHTML = `<div class="dayhead"><div><h2>${d.dow} ${d.num} Dec <span class="script">${esc(d.title)}</span></h2><p>${esc(WX[d.id])} (forecast on 21 Dec)</p></div><div class="costchip"><b>${eur(c.t)}${c.unk?'+':''}</b><span>rough cost for the 4 of us</span></div></div>
-  ${nextUp(d)}<div class="note"><p>${esc(d.open)}</p><p><b>If it rains:</b> ${d.rain.map(k=>`<a href="#place-${k}">${esc(A[k].n)}</a>`).join(', ')}.</p></div>`;
+  ${nextUp(d)}${guideCard(d)}<div class="note"><p>${esc(d.open)}</p><p><b>If it rains:</b> ${d.rain.map(k=>`<a href="#place-${k}">${esc(A[k].n)}</a>`).join(', ')}.</p></div>`;
   const stops=[]; const num={};
   d.slots.forEach(([, , o],i)=>{const k=chosen(d,i,o); if(LL[k] && !['airport','metroIn'].includes(k) && !stops.includes(k)){ stops.push(k); num[k]=stops.length; }});
   $('slots').innerHTML = d.slots.map(([when,label,opts,q],i)=>{const v=chosen(d,i,opts);return `<section class="slot"><div class="when">${when}<small>${esc(label)}</small>${num[v]?`<span class="num" title="Pin ${num[v]} on the map">${num[v]}</span>`:''}</div><div>
@@ -1289,7 +1356,7 @@ function renderList(){
   const fav = voted.filter(k=>tally(k).y>=3||(tally(k).y>=2&&tally(k).n===0)).sort((a,b)=>score(b)-score(a));
   const some = voted.filter(k=>!fav.includes(k)&&score(k)>0).sort((a,b)=>score(b)-score(a));
   const out = voted.filter(k=>score(k)<=0&&tally(k).y===0).sort((a,b)=>score(a)-score(b));
-  { const nd=Object.keys(DONE).length; $('listsub').textContent = `${fav.length} favourites so far` + (nd?` · ${nd} done`:''); }
+  { const nd=Object.keys(DONE).filter(k=>A[k]).length; $('listsub').textContent = `${fav.length} favourites so far` + (nd?` · ${nd} done`:''); }
   renderIdeas();
   const left = S.me ? IDEA_KEYS.filter(k=>!S.vote[k]).length : IDEA_KEYS.length;
   $('copyarea').innerHTML = left ? `<button type="button" class="deckcta" data-deck="1"><svg aria-hidden="true"><use href="#i-cards"/></svg><span><b>Quick vote</b><small>${left} ideas you haven't voted on yet. Swipe right for yes, left for no.</small></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button>` : '';
@@ -1302,6 +1369,100 @@ function renderList(){
 function renderTips(){ $('tipbox').innerHTML = TIPS.map(([h,l],i)=>`<div class="panel"><div class="phead"><svg><use href="#i-bulb"/></svg><h3>${esc(h)}</h3></div><ul>${l.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`).join(''); }
 
 /* ---------- family ideas ---------- */
+
+/* ---------- day-trip guides ---------- */
+const TRIPS = {
+  guimaraes: {
+    title:'Guimarães', sub:'Day trip guide',
+    intro:'The "birthplace of Portugal": a compact medieval centre, a ducal palace and a hilltop castle, all walkable from the station. Allow about 5 hours there.',
+    facts:[['i-clock','1h15 by train'],['i-walk','About 3 km on foot'],['i-euro','Roughly €25 to €35 each']],
+    centre:[41.4431,-8.2939],
+    trains:{
+      out:[['06:20','07:41','W'],['07:20','08:35','D'],['08:20','09:39','D'],['09:20','10:25','W'],['10:20','11:35','D'],['11:20','12:39','W'],['12:20','13:39','D'],['14:20','15:35','D'],['16:20','17:43','D'],['17:20','18:35','W'],['18:25','19:39','D']],
+      back:[['11:51','13:05','D'],['12:51','14:05','W'],['13:51','15:05','D'],['15:56','17:10','D'],['17:06','18:25','W'],['17:56','19:10','E'],['18:11','19:35','W'],['19:15','20:40','W'],['19:51','21:05','E'],['20:18','21:45','W'],['21:51','23:05','D'],['22:55','00:15','D']]
+    },
+    stops:[
+      {k:'g_station',n:'Guimarães station',ll:[41.4353,-8.2951],walk:'Start here',desc:'Trains from Porto end here. The old town is about a 20 minute walk north, straight up Avenida D. João IV, or a few minutes by taxi from the rank outside.',tip:'Keep your train card for the way back: you just top it up.'},
+      {k:'g_toural',n:'Largo do Toural',ll:[41.4417,-8.2960],walk:'20 min walk',desc:'The main square, with the Christmas lights and market stalls at this time of year. Good place for a coffee before heading into the old streets.',tip:'Come back here at dusk for the lights before your train.'},
+      {k:'g_wall',n:'"Aqui nasceu Portugal" wall',ll:[41.4409,-8.2946],walk:'2 min walk',desc:'The old town wall with the giant lettering "Portugal was born here". The classic family photo.',tip:'It is lit up after dark too.'},
+      {k:'g_oliveira',n:'Largo da Oliveira and Praça de Santiago',ll:[41.4431,-8.2939],walk:'4 min walk',desc:'Two small medieval squares joined by an arcade, the prettiest corner of town. Look into the Nossa Senhora da Oliveira church (free) and the little Gothic shrine in front of it.',tip:'The Alberto Sampaio museum next to the church has a lovely cloister if you want 30 more minutes.'},
+      {k:'g_clarinha',n:'Confeitaria Clarinha',ll:[41.4443,-8.2935],walk:'2 min walk',desc:'Family pastry shop on Rua de Santa Maria (no. 44), the oldest street in town. Try the two local sweets: tortas de Guimarães and toucinho do céu.',tip:'Cheap, and a good stop to warm up.',map:'Confeitaria Clarinha, Rua de Santa Maria 44, Guimarães'},
+      {k:'g_paco',n:'Paço dos Duques de Bragança',ll:[41.4475,-8.2906],walk:'6 min walk uphill',desc:'A 15th-century palace with tall brick chimneys, tapestries and ceilings shaped like upturned ships. Allow about an hour. The statue of Afonso Henriques, the first king, stands just outside.',tip:'Open 10:00 to 18:00, last entry 17:30. Palace €10, palace and castle €13. Half price for anyone aged 13 to 24 with ID.',map:'Paço dos Duques de Bragança, Guimarães'},
+      {k:'g_castelo',n:'Castle and São Miguel chapel',ll:[41.4481,-8.2897],walk:'2 min walk',desc:'Walk the castle walls for views over the town. The tiny Romanesque chapel of São Miguel between the palace and the castle is where Afonso Henriques is said to have been baptised.',tip:'The keep tower is closed for now. Windy and cold on the walls, so bring a layer.',map:'Castelo de Guimarães'},
+      {k:'g_tele',n:'Cable car up to Penha (optional)',ll:[41.4436,-8.2870],walk:'12 min walk',desc:'About a 10 minute ride from the Parque das Hortas up Penha mountain, with views back over the town and a sanctuary at the top. Best on a clear afternoon before sunset (around 17:10).',tip:'Winter hours are shorter: check the price and the last ride down at the ticket office first.',map:'Teleférico de Guimarães'}
+    ],
+    food:[
+      ['Confeitaria Clarinha','Local sweets, very cheap. Rua de Santa Maria 44.','Confeitaria Clarinha, Rua de Santa Maria 44, Guimarães'],
+      ['Taberna Trovador','Rustic tavern, hearty and affordable. Largo do Trovador 10.','Taberna Trovador, Guimarães'],
+      ['Cantinho dos Sabores','Simple local dishes, one of the cheapest in the centre.','Cantinho dos Sabores, Guimarães'],
+      ['Histórico by Papaboa','Nicer courtyard setting, pricier. Rua Val de Donas 4.','Histórico by Papaboa, Guimarães']
+    ],
+    good:[
+      'Buy tickets at the São Bento machines or ticket office. Each person needs a rechargeable card (€0.50 the first time) loaded with a single journey each way. Touch it on the reader before boarding.',
+      'To be back for dinner at 20:00, take the 18:11 at the latest (into São Bento at 19:35). The 17:06 gives you time for the supermarket stop.',
+      'Eating a street or two outside the old centre is cheaper, and weekday lunch menus (prato do dia) are the best value.',
+      'Cobbles get slippery when wet. Wear shoes with grip for the climb to the castle.'
+    ]
+  }
+};
+const GST = {}; Object.values(TRIPS).forEach(tr=>tr.stops.forEach(s=>{ GST[s.k]=s; }));
+let GUIDE = null;
+const gnow = () => { const f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',weekday:'short',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()); const g=t=>f.find(p=>p.type===t).value; return {dow:g('weekday'), md:g('month')+'-'+g('day'), hm:g('hour').replace('24','00')+':'+g('minute')}; };
+const runsToday = (code,n) => { const hol = n.dow==='Sat'||n.dow==='Sun'||['12-25','01-01'].includes(n.md); return code==='D' || (code==='W' && !hol) || (code==='E' && hol); };
+function trainList(list, n, max){
+  const ok=list.filter(([d,,c])=>runsToday(c,n) && d>=n.hm).slice(0,max);
+  return ok.length ? ok.map(([d,a],i)=>`<li${i===0?' class="first"':''}><b>${d}</b><span>arrives ${a}</span></li>`).join('') : '<li class="none">No more trains today</li>';
+}
+function guideHtml(id){
+  const tr=TRIPS[id], n=gnow();
+  const stops=tr.stops.map((s,i)=>`<li class="gstop${DONE[s.k]?' done':''}" data-gstop="${s.k}" id="gs-${s.k}">
+      <span class="gnum">${i+1}</span>
+      <div class="gtx"><small>${esc(s.walk)}</small><h3>${esc(s.n)}</h3><p>${esc(s.desc)}</p>${s.tip?`<p class="gtip">${esc(s.tip)}</p>`:''}
+        <div class="gact"><a class="qa" href="https://www.google.com/maps/dir/?api=1&destination=${s.ll[0]},${s.ll[1]}&travelmode=walking" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-nav"/></svg>Directions</a>${s.map?`<a class="qa" href="${M(s.map)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-star"/></svg>Google reviews</a>`:''}<button type="button" class="donebtn sm${DONE[s.k]?' on':''}" data-done="${s.k}" aria-pressed="${DONE[s.k]?'true':'false'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${DONE[s.k]?'Done':'Mark as done'}</button></div>
+      </div></li>`).join('');
+  return `<div class="ghero">${photo(id)}</div>
+  <p class="gintro">${esc(tr.intro)}</p>
+  <div class="gfacts">${tr.facts.map(([ic,tx])=>`<span><svg aria-hidden="true"><use href="#${ic}"/></svg>${esc(tx)}</span>`).join('')}</div>
+  <section class="gcard"><h2>Trains <small>today, from ${n.hm}</small></h2>
+    <div class="gtrains"><div><h4>Porto São Bento → Guimarães</h4><ul>${trainList(tr.trains.out,n,3)}</ul></div>
+    <div><h4>Guimarães → Porto São Bento</h4><ul>${trainList(tr.trains.back,{...n,hm:n.hm<'12:00'?'12:00':n.hm},5)}</ul></div></div>
+    <p class="gsmall">CP urban trains, timetable from 13 Dec 2026. About 1h15, roughly €3.60 each way. <a href="https://www.cp.pt" target="_blank" rel="noopener">Check on cp.pt</a></p></section>
+  <section class="gcard flush"><h2>Walking route</h2><p class="gsmall pad">Tap a number on the map or a stop below. Pins are approximate.</p><div class="mapwrap trip" id="mw-trip"></div></section>
+  <ol class="gstops">${stops}</ol>
+  <section class="gcard"><h2>Where to eat</h2><ul class="gfood">${tr.food.map(([nm,d,q])=>`<li><a href="${M(q)}" target="_blank" rel="noopener"><b>${esc(nm)}</b><span>${esc(d)}</span></a></li>`).join('')}</ul></section>
+  <section class="gcard"><h2>Good to know</h2><ul class="ggood">${tr.good.map(g=>`<li>${esc(g)}</li>`).join('')}</ul></section>`;
+}
+function drawTripMap(refit){
+  if(!GUIDE) return; const tr=TRIPS[GUIDE]; const keys=tr.stops.map(s=>s.k); const num={}; keys.forEach((k,i)=>num[k]=i+1);
+  if(MAPS.trip && MAPS.trip.wrap!==$('mw-trip')) delete MAPS.trip;
+  drawMap('trip', keys, {numbered:num, route:keys.filter(k=>k!=='g_tele'), fitKeys:keys.filter(k=>k!=='g_tele'), refit, sel:MAPS.trip&&MAPS.trip.sel});
+}
+function renderGuide(keepScroll){
+  if(!GUIDE) return; const b=$('guidebody'), sc=b.scrollTop, fs=MAPS.trip&&MAPS.trip.wrap.classList.contains('fs');
+  if(fs){ // don't rebuild under a full-screen map; just refresh pins
+    drawTripMap(false); return; }
+  const vb = MAPS.trip && MAPS.trip.vb;
+  b.innerHTML = guideHtml(GUIDE); delete MAPS.trip;
+  requestAnimationFrame(()=>{ drawTripMap(!vb); if(vb){ MAPS.trip.vb=vb; reaspect(MAPS.trip); } if(keepScroll) b.scrollTop=sc; });
+}
+function openGuide(id){
+  if(!TRIPS[id]) return; GUIDE=id;
+  $('guidettl').textContent=TRIPS[id].title; $('guidesub').textContent=TRIPS[id].sub;
+  $('guide').hidden=false; document.documentElement.classList.add('noscroll');
+  history.pushState({guide:id}, '', location.href);
+  delete MAPS.trip; renderGuide(false); $('guidebody').scrollTop=0;
+}
+function hideGuide(){ if(!GUIDE) return; GUIDE=null; $('guide').hidden=true; delete MAPS.trip; if(!SHEET && $('deck').hidden) document.documentElement.classList.remove('noscroll'); }
+function closeGuide(){ if(history.state && history.state.guide) history.back(); else hideGuide(); }
+addEventListener('popstate',e=>{ if(GUIDE && !(e.state && (e.state.guide || e.state.fs))) hideGuide(); });
+function focusStop(k, fromMap){
+  const m=MAPS.trip; if(!m) return; m.sel=k; drawTripMap(false);
+  document.querySelectorAll('.gstop.on').forEach(e=>e.classList.remove('on'));
+  const li=$('gs-'+k); if(li){ li.classList.add('on'); if(fromMap){ if(m.wrap.classList.contains('fs')) toggleFs(m); setTimeout(()=>li.scrollIntoView({behavior:'smooth',block:'center'}), 60); } }
+  if(!fromMap){ const p=pos(k), v=m.vb; m.vb={...v,x:p.x-v.w/2,y:p.y-v.h/2}; applyVB(m); m.wrap.scrollIntoView({behavior:'smooth',block:'center'}); }
+}
+const guideCard = d => { const k=d.slots.map(([, , o],i)=>chosen(d,i,o)).find(k=>TRIPS[k]); return k ? `<button type="button" class="guidecard" data-guide="${k}"><svg aria-hidden="true"><use href="#i-nav"/></svg><span><b>${esc(TRIPS[k].title)} guide</b><small>Trains, walking route with map, where to eat</small></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button>` : ''; };
+
 let DONE = {};
 try{ DONE=JSON.parse(localStorage.getItem('porto-done')||'{}')||{}; }catch(e){}
 const cacheDone = () => { try{ localStorage.setItem('porto-done',JSON.stringify(DONE)); }catch(e){} };
@@ -1312,12 +1473,12 @@ async function pullDone(){
   try{
     const r=await fetch(DURL('')+'&pageSize=300'); if(!r.ok) throw new Error(r.status);
     const d=await r.json(); const o={};
-    (d.documents||[]).forEach(doc=>{ const k=doc.name.split('/').pop(), f=doc.fields||{}; if(A[k]) o[k]={by:(f.by&&f.by.stringValue)||'',at:(f.at&&f.at.timestampValue)||''}; });
+    (d.documents||[]).forEach(doc=>{ const k=doc.name.split('/').pop(), f=doc.fields||{}; if(A[k]||GST[k]) o[k]={by:(f.by&&f.by.stringValue)||'',at:(f.at&&f.at.timestampValue)||''}; });
     if(JSON.stringify(o)!==JSON.stringify(DONE)){ DONE=o; cacheDone(); refreshDone(); }
   }catch(e){}
 }
 async function toggleDone(k){
-  if(!A[k]) return;
+  if(!A[k] && !GST[k]) return;
   if(!S.me){ openPicker(); return; }
   const was=!!DONE[k];
   if(was) delete DONE[k]; else DONE[k]={by:S.me,at:new Date().toISOString()};
@@ -1333,6 +1494,7 @@ function refreshDone(){
   if(S.view==='plan') renderPlan(false); else if(S.view==='explore') renderExplore(false); else show(S.view,{refit:false});
   scrollTo(0,y);
   if(SHEET){ const c=document.querySelector('.sheet-card'), sc=c.scrollTop; $('sheetbody').innerHTML=sheetHtml(SHEET); c.scrollTop=sc; }
+  if(GUIDE) renderGuide(true);
 }
 let UIDEAS = {};
 try{ const c=JSON.parse(localStorage.getItem('porto-ideas')||'null'); if(c) UIDEAS=c; }catch(e){}
@@ -1385,6 +1547,7 @@ function sheetHtml(k){
     <div class="sh-tags"><span class="tag cat">${esc(catName(x.cat))}</span>${x.x?`<span class="tag">${esc(x.x)}</span>`:''}${(x.warn||[]).map(v=>`<span class="tag warn">${esc(v)}</span>`).join('')}</div>
     <h2>${esc(x.n)}</h2>
     <div class="sh-sub">${travel?'':stars(x.st)}${w!==null?`<span class="walk"><svg aria-hidden="true"><use href="#i-walk"/></svg>${esc(walkTxt(k))}</span>`:''}</div>
+    ${TRIPS[k]?`<button type="button" class="guidecard insheet" data-guide="${k}"><svg aria-hidden="true"><use href="#i-nav"/></svg><span><b>Open the ${esc(TRIPS[k].title)} guide</b><small>Trains, walking route with map, where to eat</small></span><svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></button>`:''}
     <div class="donerow">${DONE[k]?`<span class="dtxt">Done · ticked by ${esc(DONE[k].by)}${DONE[k].at?', '+esc(doneWhen(DONE[k].at)):''}</span>`:''}<button type="button" class="donebtn${DONE[k]?' on':''}" data-done="${k}" aria-pressed="${DONE[k]?'true':'false'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>${DONE[k]?'Undo':'Mark as done'}</button></div>
     ${acts.length?`<div class="qas">${acts.join('')}</div>`:''}
     ${x.desc?`<p class="d">${esc(x.desc)}</p>`:''}
@@ -1488,6 +1651,9 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-deckclose]')){ closeDeck(); return; }
   if(e.target.closest('[data-deck]')){ openDeck(); return; }
   const dv=e.target.closest('[data-dv]'); if(dv){ deckVote(dv.dataset.dv); return; }
+  const gd=e.target.closest('[data-guide]'); if(gd){ e.preventDefault(); openGuide(gd.dataset.guide); return; }
+  if(e.target.closest('[data-gclose]')){ closeGuide(); return; }
+  const gs=e.target.closest('[data-gstop]'); if(gs && !e.target.closest('a,button')){ focusStop(gs.dataset.gstop,false); return; }
   const dn=e.target.closest('[data-done]'); if(dn){ e.preventDefault(); e.stopPropagation(); toggleDone(dn.dataset.done); return; }
   const op=e.target.closest('[data-open]'); if(op){ const k=op.dataset.open; if(S.view==='explore'&&LL[k]){ S.sel=k; save(); markResult(); drawExploreMap(false); } openSheet(k); return; }
   const o=e.target.closest('[data-o]'); if(o){S.pick[o.dataset.s]=o.dataset.o; save(); renderPlan(false); return;}
